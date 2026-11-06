@@ -1,11 +1,11 @@
 import os
+from groq import Groq
 import json
 import fitz  # PyMuPDF
 from dotenv import load_dotenv
-from openai import OpenAI
 
 load_dotenv()
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def extraire_texte_pdf(pdf_path):
     """Extrait le texte brut de chaque page du fichier PDF"""
@@ -17,7 +17,7 @@ def extraire_texte_pdf(pdf_path):
     return texte
 
 def analyser_avec_llm(texte_pdf):
-    """Envoie le texte extrait au LLM et retourne les données structurées en JSON."""
+
     prompt = f"""
     Voici le texte complet extrait d'un document bancaire :
 
@@ -51,7 +51,7 @@ def analyser_avec_llm(texte_pdf):
 
 # Execution du pipeline
 if __name__ == "__main__":
-    chemin_pdf = "2018_02_08_CGL_CARTE_BANCAIRE.pdf"
+    chemin_pdf = "pdfs/2018_02_08_CGL_CARTE_BANCAIRE.pdf"
     
     print("1. Extraction du texte du PDF...")
     texte_brut = extraire_texte_pdf(chemin_pdf)
