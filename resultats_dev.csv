@@ -1,0 +1,2 @@
+date,prompt_version,modele,n_clauses,n_exemples,selection,precision,rappel,f1,exact,faux_positifs,faux_negatifs
+2026-11-23 17:03,v3,openai/gpt-oss-120b,22,10,diversifie,0.304,0.538,0.389,0.803,16,6

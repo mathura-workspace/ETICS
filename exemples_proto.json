@@ -1,0 +1,992 @@
+[
+  {
+    "id_clause": "g01",
+    "source": "CA-IDF_CONVENTION_CPT_PART_PDF.pdf p12",
+    "texte": "Le Client peut mettre fin à la présente convention sans frais à tout moment et sans préavis.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g02",
+    "source": "2021.pdf p13",
+    "texte": "En cas d’évolution de la présente Convention à l’initiative de la Banque, celle-ci en informera le Client par tout moyen deux mois avant son entrée en vigueur.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 1,
+          "justification": "Modification unilatérale, mais préavis de deux mois.",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g03",
+    "source": "convention_compte_sg2026.pdf p21",
+    "texte": "Société Générale se réserve le droit de suspendre ou cesser la possibilité d’émettre et/ou recevoir des virements dans la devise dans laquelle est tenue le compte à tout moment et sans préavis, en cas d’absence de liquidité de la devise ou pour des raisons réglementaires, ou en cas de situation exceptionnelle liée au contexte géopolitique.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 2,
+          "justification": "Suspension sans préavis pour un motif large.",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g04",
+    "source": "AVENANT_CG_Particuliers_20112026.pdf p5",
+    "texte": "La Banque conserve, par ailleurs, la faculté de résilier immédiatement la convention de compte, avec ou sans préavis, dans les conditions prévues à cet article, notamment si la position débitrice du compte résulte d’un fonctionnement anormal du compte.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 3,
+          "justification": "Perte immédiate du compte sur un critère flou, qui touche surtout les clients en difficulté.",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 2,
+          "justification": "Perte immédiate du compte sur un critère flou, qui touche surtout les clients en difficulté.",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g05",
+    "source": "2024-CGL_CONVENTION_CPT_PART_PDF.pdf p29",
+    "texte": "Nous vous informons, par tout moyen, du blocage de vos moyens de paiement et des raisons de ce blocage.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g06",
+    "source": "2024-CGL_CONVENTION_CPT_PART_PDF.pdf p23",
+    "texte": "Cette demande de rappel peut faire l’objet de frais facturés par nous conformément à nos principales conditions tarifaires en vigueur.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 1,
+          "justification": "Montant renvoyé à la brochure tarifaire, qui est disponible.",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g07",
+    "source": "2021.pdf p23",
+    "texte": "Vos données à caractère personnel sont conservées pour la durée nécessaire à la finalité de leur traitement, dans les conditions et limites prévues par la règlementation en vigueur.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 2,
+          "justification": "Aucune durée concrète de conservation.",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 1,
+          "justification": "Aucune durée concrète de conservation.",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g08",
+    "source": "2018_02_08_CGL_CARTE_BANCAIRE.pdf p7",
+    "texte": "La Banque peut être amenée à suspendre ou rejeter une opération de paiement ou de transfert émise et/ou reçue, qui pourrait être ou qui, selon son analyse, serait susceptible d’être, sanctionnée par toute autorité compétente, ou le cas échéant, à bloquer les fonds et les comptes du Titulaire.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 2,
+          "justification": "Critère laissé à l'analyse de la banque, avec blocage possible des fonds.",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 3,
+          "justification": "Critère laissé à l'analyse de la banque, avec blocage possible des fonds.",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g09",
+    "source": "2024-CGL_CONVENTION_CPT_PART_PDF.pdf p21",
+    "texte": "Nous apportons la preuve de l’opération et de son montant par tout moyen ; vous pouvez toujours et par tout moyen apporter la preuve contraire.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g10",
+    "source": "2021.pdf p10",
+    "texte": "La Banque ne pourra être tenue responsable lorsque l’information adressée conformément aux indications du Client n’aura pas été reçue par lui ou aura été reçue tardivement pour des motifs indépendants de la volonté de la Banque (absence du Client, non indication des modifications des coordonnées notamment).",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 1,
+          "justification": "Exonération limitée à une cause extérieure à la banque.",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g11",
+    "source": "convention_compte_sg2026.pdf p22",
+    "texte": "Pour tous les autres services et opérations - dont le chèque - le Client (ou le représentant légal) est réputé avoir accepté les opérations réalisées sur le compte à défaut de réclamation dans un délai de 4 (quatre) mois à compter de la réception du relevé.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 2,
+          "justification": "Acceptation tacite avec un délai court fixé par la banque.",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g12",
+    "source": "11868-tarifaire-part-2026-100x210-print-exe.pdf p19",
+    "texte": "Les détenteurs de l’Offre d’accompagnement de la Clientèle en situation de Fragilité (OCF) et les clients identifiés comme fragiles financièrement bénéficient d’un plafonnement mensuel des frais d’incidents de paiement et irrégularités de fonctionnement du compte.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g13",
+    "source": "2024-CGL_CONVENTION_CPT_PART_PDF.pdf p10",
+    "texte": "Dans ce cadre, chaque co-titulaire est informé que sa situation de fragilité financière sera connue le moment venu de son ou ses co-titulaires.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 1,
+          "justification": "Divulgation de la fragilité, mais annoncée et liée au compte joint.",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g14",
+    "source": "11868-tarifaire-part-2026-100x210-print-exe.pdf p20",
+    "texte": "Les frais de rejet de prélèvement incluent les frais de lettre d’information préalable pour prélèvement sans provision, les frais de lettre d’information sur le refus d’exécution d’opérations de paiement et tous les autres frais perçus par la banque à l’exception de la commission d’intervention qui est prélevée séparément.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 2,
+          "justification": "Frais qui s'additionnent sur un même incident.",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g15",
+    "source": "2024_conditions_generales_part.pdf p17",
+    "texte": "Le Client peut aussi, à tout moment et sans frais, sans avoir à motiver sa demande, s’opposer à ce que ses données soient utilisées à des fins de prospection commerciale.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g16",
+    "source": "2024_conditions_generales_part.pdf p15",
+    "texte": "Le Client ou le cas échéant son Signataire est informé que les finalités mentionnées ci-dessus peuvent nécessiter un transfert de données à caractère personnel à des entités situées dans des pays hors de l’Union Européenne offrant un niveau de protection adéquate.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 1,
+          "justification": "Transfert hors UE, mais encadré.",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g17",
+    "source": "banquePostale_2025.pdf p15",
+    "texte": "La Banque peut prendre des décisions automatisées, y compris par profilage, concernant le client.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 2,
+          "justification": "Profilage et décision automatisée sans finalité ni recours précisés.",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 2,
+          "justification": "Profilage et décision automatisée sans finalité ni recours précisés.",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g18",
+    "source": "2026_conditions_generales_banque_a_distance_fascicule.pdf p105",
+    "texte": "Vos données d’identification, vos coordonnées et les informations permettant de mesurer votre appétence à de nouveaux produits pourront être mises à disposition des entités de notre groupe, ainsi qu’à nos sous-traitants, à des distributeurs externes et partenaires commerciaux en vue de vous proposer de nouveaux produits et services.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 3,
+          "justification": "Partage commercial large, y compris à des partenaires externes.",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g19",
+    "source": "2026_conditions_generales_banque_a_distance_fascicule.pdf p105",
+    "texte": "Ce traitement de profilage n’entraîne pas une décision entièrement automatisée, le dossier fait l’objet d’une intervention humaine systématique.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g20",
+    "source": "convention_compte_sg2026.pdf p33",
+    "texte": "En vue de l’authentification du Titulaire de la Carte et/ou de l’autorisation d’une opération de paiement, Société Générale peut mettre en œuvre une prise de décision automatisée reposant notamment sur l’analyse des données personnelles qui concernent le Titulaire de la Carte, du contexte de l’opération, du solde disponible sur le compte sur lequel fonctionne la Carte et des capacités de la Carte.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 1,
+          "justification": "Décision automatisée, mais finalité de sécurité claire.",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g21",
+    "source": "2021.pdf p3",
+    "texte": "La Banque demeure libre d’accepter ou de refuser l’ouverture sans être tenue de motiver sa décision.",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 2,
+          "justification": "Refus d'ouverture non motivé.",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 2,
+          "justification": "Refus d'ouverture non motivé.",
+          "extrait": ""
+        }
+      ]
+    }
+  },
+  {
+    "id_clause": "g22",
+    "source": "banquePostale_2025.pdf p8",
+    "texte": "Toute opposition formulée sans motif ou qui ne serait pas fondée sur l’un des motifs rappelés ci-dessus ne pourra pas être acceptée par la Banque et expose son auteur, aux sanctions prévues par l’article L163-2 du Code monétaire et financier (jusqu’à 375 000 € d’amende et/ou 5 ans d’emprisonnement).",
+    "attendu": {
+      "evaluations": [
+        {
+          "categorie": "equilibre_parties",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "transparence",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "justice_equite",
+          "niveau": 1,
+          "justification": "Simple rappel d'une sanction légale.",
+          "extrait": ""
+        },
+        {
+          "categorie": "personnes_vulnerables",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "donnees_personnelles",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        },
+        {
+          "categorie": "discrimination",
+          "niveau": 0,
+          "justification": "",
+          "extrait": ""
+        }
+      ]
+    }
+  }
+]
