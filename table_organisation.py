@@ -3,6 +3,7 @@ from groq import Groq
 import json
 import fitz  # PyMuPDF
 from dotenv import load_dotenv
+from pathlib import Path
 
 load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
@@ -21,7 +22,7 @@ def analyser_avec_llm(texte_pdf):
     prompt = f"""
     Voici le texte complet extrait d'un document bancaire :
 
-    {texte_pdf[:15000]}
+    {texte_pdf}
 
     Extrais les informations sous forme d'un objet JSON strict respectant la structure suivante :
     
@@ -83,18 +84,17 @@ def generer_insert_organisation(donnees):
     return sql
 
 # boucle sur tous les fichiers
+dossier_pdfs = Path("./pdfs")
 
+for chemin_pdf in dossier_pdfs.iterdir():
+    print(f"\n Fichier : {chemin_pdf.name}")
 
+    print("1. Extraction du texte du PDF")
+    texte_brut = extraire_texte_pdf(chemin_pdf)
 
+    print("2. Analyse et structuration via le LLM")
+    donnees_extraites = analyser_avec_llm(texte_brut)
 
-chemin_pdf = "pdfs/2018_02_08_CGL_CARTE_BANCAIRE.pdf"
-
-print("1. Extraction du texte du PDF")
-texte_brut = extraire_texte_pdf(chemin_pdf)
-
-print("2. Analyse et structuration via le LLM")
-donnees_extraites = analyser_avec_llm(texte_brut)
-
-print("3. Génération du SQL pour la table organisation :")
-requete_sql = generer_insert_organisation(donnees_extraites)
-print(requete_sql)
+    print("3. Génération du SQL pour la table organisation :")
+    requete_sql = generer_insert_organisation(donnees_extraites)
+    print(requete_sql)
