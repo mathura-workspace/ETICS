@@ -2,6 +2,7 @@ import re
 import os
 import json
 import time
+from datetime import datetime
 from collections import Counter
 from pathlib import Path
 
@@ -28,6 +29,9 @@ MAX_CHARS_LLM = 6000   # garde-fou : taille max du texte envoyé au LLM
 
 MAX_ESSAIS = 5         # nombre de tentatives sur erreur 429
 PAUSE_ENTRE_APPELS = 8  # secondes de pause après chaque appel LLM (lisse le TPM)
+
+TYPES_CONTRAT = ("convention_compte", "contrat_carte", "grille_tarifaire",
+                 "banque_a_distance", "contrat_pret", "autre")  # = CHECK de la table documents
 
 DOSSIER_PDFS = Path("./pdfs")
 DOSSIER_CACHE = Path("./cache_llm")
@@ -217,10 +221,11 @@ load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 
-def analyser_avec_llm(texte, max_essais=MAX_ESSAIS):
+def analyser_avec_llm(texte, nom_fichier, max_essais=MAX_ESSAIS):
     """Appel LLM avec réessai automatique en cas d'erreur 429 (rate limit)."""
     prompt = f"""
-    Voici le début d'un document bancaire (premières clauses) :
+    Voici le début d'un document bancaire (premières clauses).
+    Nom du fichier : {nom_fichier}
 
     {texte}
 
@@ -231,10 +236,21 @@ def analyser_avec_llm(texte, max_essais=MAX_ESSAIS):
         "nom": "Nom de la banque",
         "secteur": "Secteur concerné par le document",
         "pays": "Pays d'émission du document"
+      }},
+      "document": {{
+        "type_contrat": "un parmi : convention_compte, contrat_carte, grille_tarifaire, banque_a_distance, contrat_pret, autre",
+        "titre": "Titre du document",
+        "version": "Version ou référence du document (ex : 'v2', 'septembre 2021'), sinon null",
+        "date_effet": "Date d'entrée en vigueur au format YYYY-MM-DD, sinon null",
+        "langue": "Code langue ISO sur 2 lettres (ex : fr, en)"
       }}
     }}
 
-    Si une information n'apparaît pas dans le texte, mets null.
+    Règles :
+    - Si une information n'apparaît pas dans le texte, mets null.
+    - type_contrat doit être exactement l'une des valeurs listées ; en cas de doute, utilise "autre".
+    - date_effet : uniquement une date complète au format YYYY-MM-DD ; si seul le mois ou l'année est connu, mets null.
+    - N'invente rien : base-toi uniquement sur le texte et le nom du fichier.
     """
 
     for essai in range(max_essais):
@@ -266,7 +282,7 @@ def donnees_pour(chemin_pdf, texte):
         print("-- (cache)")
         return json.loads(fichier_cache.read_text(encoding="utf-8"))
 
-    donnees = analyser_avec_llm(texte)
+    donnees = analyser_avec_llm(texte, chemin_pdf.name)
     # on sauvegarde tout de suite : si ça plante plus loin, rien n'est perdu
     fichier_cache.write_text(json.dumps(donnees, ensure_ascii=False, indent=2), encoding="utf-8")
     time.sleep(PAUSE_ENTRE_APPELS)  # lisse le TPM (uniquement après un vrai appel)
@@ -297,11 +313,49 @@ def generer_insert_organisation(donnees):
         f"VALUES ({nom}, {secteur}, {pays});"
     )
 
+def _date_oracle(valeur):
+    """'2021-09-01' -> TO_DATE('2021-09-01', 'YYYY-MM-DD') ; date absente ou invalide -> NULL."""
+    try:
+        datetime.strptime(str(valeur), "%Y-%m-%d")
+    except ValueError:
+        return "NULL"
+    return f"TO_DATE('{valeur}', 'YYYY-MM-DD')"
 
-# TODO : generer_insert_doc n'existait pas dans ton fichier.
-# À écrire quand tu auras le schéma de la table DOCUMENT, par exemple :
-# def generer_insert_doc(donnees, chemin_pdf, res):
-#     ...
+def generer_insert_doc(donnees, nom_fichier, nb_pages):
+    org = donnees.get("organisation") or {}
+    doc = donnees.get("document") or {}
+
+    nom_org = org.get("nom")
+    if not nom_org or not str(nom_org).strip():
+        raise ValueError("nom de l'organisation absent : impossible de lier le document (ID_ORG NOT NULL)")
+
+    # id_org est généré par Oracle : on le retrouve via le nom de l'organisation
+    id_org = (f"(SELECT id_org FROM organisation "
+              f"WHERE nom = {formater_valeur_sql(nom_org)} FETCH FIRST 1 ROW ONLY)")
+
+    type_contrat = doc.get("type_contrat")
+    if type_contrat not in TYPES_CONTRAT:       # respecte le CHECK de la table
+        type_contrat = "autre"
+
+    titre = str(doc.get("titre") or "").strip() or Path(nom_fichier).stem   # TITRE NOT NULL
+    version = doc.get("version")
+    version = str(version)[:50] if version else None
+
+    langue = str(doc.get("langue") or "").strip().lower()
+    if not re.fullmatch(r"[a-z]{2}", langue):
+        langue = "fr"
+
+    # champs connus par Python, pas besoin du LLM
+    format_ = Path(nom_fichier).suffix.lstrip(".").lower() or "pdf"
+    nb_pages_sql = str(int(nb_pages)) if nb_pages else "NULL"
+
+    return (
+        f"INSERT INTO DOCUMENTS (ID_ORG, TYPE_CONTRAT, TITRE, VERSION, DATE_EFFET, FORMAT, NB_PAGES, LANGUE, NOM_FICHIER) "
+        f"VALUES ({id_org}, {formater_valeur_sql(type_contrat)}, {formater_valeur_sql(titre[:255])}, "
+        f"{formater_valeur_sql(version)}, {_date_oracle(doc.get('date_effet'))}, "
+        f"{formater_valeur_sql(format_)}, {nb_pages_sql}, {formater_valeur_sql(langue)}, "
+        f"{formater_valeur_sql(nom_fichier[:255])});"
+    )
 
 
 # ---------------------------------------------------------------- main
@@ -309,7 +363,8 @@ if __name__ == "__main__":
     # seulement les .pdf (évite .DS_Store sur Mac)
     fichiers = sorted(p for p in DOSSIER_PDFS.iterdir() if p.suffix.lower() == ".pdf")
 
-    inserts_orga = []
+    inserts_orga = {}
+    inserts_doc = []
     echecs = []
 
     for chemin_pdf in fichiers:
@@ -323,7 +378,11 @@ if __name__ == "__main__":
             texte = clauses_en_texte(premieres)[:MAX_CHARS_LLM]
 
             donnees = donnees_pour(chemin_pdf, texte)
-            inserts_orga.append(generer_insert_organisation(donnees))
+            
+            insert_doc = generer_insert_doc(donnees, chemin_pdf.name, res["nb_pages"])
+            nom_org = donnees["organisation"]["nom"].strip()
+            inserts_orga.setdefault(nom_org, generer_insert_organisation(donnees))
+            inserts_doc.append(insert_doc)
 
         except Exception as e:
             echecs.append((chemin_pdf.name, str(e)))
@@ -331,9 +390,10 @@ if __name__ == "__main__":
 
     # ------------------------------------------------------------ écriture (mode "w" : pas de doublons)
     Path("organisation.sql").write_text("\n".join(inserts_orga) + "\n", encoding="utf-8")
-
+    Path("doc.sql").write_text("\n".join(inserts_doc) + "\n", encoding="utf-8")
     # ------------------------------------------------------------ bilan
     print("\n" + "=" * 50)
-    print(f"INSERT générés : {len(inserts_orga)}/{len(fichiers)}")
+    print(f"Organisations distinctes : {len(inserts_orga)}")
+    print(f"INSERT documents générés : {len(inserts_doc)}/{len(fichiers)}")
     for nom, raison in echecs:
         print(f"  échec : {nom} -> {raison}")
