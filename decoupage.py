@@ -1,12 +1,13 @@
 import re
-from collections import Counter
-from pathlib import Path 
-import fitz  # PyMuPDF
 import os
-from groq import Groq
 import json
-from dotenv import load_dotenv
+import time
+from collections import Counter
 from pathlib import Path
+
+import fitz  # PyMuPDF
+from groq import Groq, RateLimitError
+from dotenv import load_dotenv
 
 MOIS = (r"(janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|"
         r"septembre|octobre|novembre|décembre|decembre)")
@@ -22,8 +23,14 @@ MAX_CHARS = 5000       # une "clause" plus longue : on considère que la couche 
 TAILLE_CHUNK = 1500    # taille cible pour la couche 3
 MIN_PREAMBULE = 200    # texte avant le 1er article gardé comme "Préambule" s'il est assez long
 
-NB_PAGES_ORGA = 3   # nombre de premières pages envoyées au LLM pour la table organisation
+NB_PAGES_ORGA = 3      # nombre de premières clauses envoyées au LLM pour la table organisation
 MAX_CHARS_LLM = 6000   # garde-fou : taille max du texte envoyé au LLM
+
+MAX_ESSAIS = 5         # nombre de tentatives sur erreur 429
+PAUSE_ENTRE_APPELS = 8  # secondes de pause après chaque appel LLM (lisse le TPM)
+
+DOSSIER_PDFS = Path("./pdfs")
+DOSSIER_CACHE = Path("./cache_llm")
 
 
 # ---------------------------------------------------------------- lecture
@@ -195,13 +202,8 @@ def decouper_document(pdf_path):
             "clauses": decouper_par_taille(lignes)}
 
 
-
-################################################################################
-################################################################################
 ################################################################################
 # FUSION AVEC TABLE_ORGANISATION
-################################################################################
-################################################################################
 ################################################################################
 
 def clauses_en_texte(clauses):
@@ -211,13 +213,12 @@ def clauses_en_texte(clauses):
     )
 
 
-
 load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 
-def analyser_avec_llm(texte):
-
+def analyser_avec_llm(texte, max_essais=MAX_ESSAIS):
+    """Appel LLM avec réessai automatique en cas d'erreur 429 (rate limit)."""
     prompt = f"""
     Voici le début d'un document bancaire (premières clauses) :
 
@@ -236,51 +237,80 @@ def analyser_avec_llm(texte):
     Si une information n'apparaît pas dans le texte, mets null.
     """
 
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-120b",
-        messages=[
-            {"role": "system", "content": "Tu es un assistant spécialisé dans l'extraction de données juridiques en JSON."},
-            {"role": "user", "content": prompt},
-        ],
-        response_format={"type": "json_object"},
-    )
-    return json.loads(response.choices[0].message.content)
+    for essai in range(max_essais):
+        try:
+            response = client.chat.completions.create(
+                model="openai/gpt-oss-120b",
+                messages=[
+                    {"role": "system", "content": "Tu es un assistant spécialisé dans l'extraction de données juridiques en JSON."},
+                    {"role": "user", "content": prompt},
+                ],
+                response_format={"type": "json_object"},
+            )
+            return json.loads(response.choices[0].message.content)
+        except RateLimitError:
+            attente = 20 * (essai + 1)   # 20s, 40s, 60s, ...
+            print(f"-- 429, nouvelle tentative dans {attente}s ({essai + 1}/{max_essais})")
+            time.sleep(attente)
+
+    raise RuntimeError("rate limit persistant après plusieurs tentatives")
 
 
-# demander direct format sql -> souci avec ' -> donc on fait une clé "organisation" -> formater en python pour éviter les ' ->  faire les insert
+# ---------------------------------------------------------------- cache LLM
+def donnees_pour(chemin_pdf, texte):
+    """Retourne la réponse du LLM pour ce PDF, depuis le cache si elle existe."""
+    DOSSIER_CACHE.mkdir(exist_ok=True)
+    fichier_cache = DOSSIER_CACHE / (chemin_pdf.stem + ".json")
 
-# formater : de variable python à chaine de caract sql
+    if fichier_cache.exists():
+        print("-- (cache)")
+        return json.loads(fichier_cache.read_text(encoding="utf-8"))
+
+    donnees = analyser_avec_llm(texte)
+    # on sauvegarde tout de suite : si ça plante plus loin, rien n'est perdu
+    fichier_cache.write_text(json.dumps(donnees, ensure_ascii=False, indent=2), encoding="utf-8")
+    time.sleep(PAUSE_ENTRE_APPELS)  # lisse le TPM (uniquement après un vrai appel)
+    return donnees
+
+
+# ---------------------------------------------------------------- SQL
+# demander direct format sql -> souci avec ' -> donc on fait une clé "organisation"
+# -> formater en python pour éviter les ' -> faire les insert
+
 def formater_valeur_sql(valeur):
+    """Variable python -> littéral SQL. "Caisse d'Épargne" -> 'Caisse d''Épargne'"""
     if valeur is None or str(valeur).strip() == "":
         return "NULL"
-    # ' -> '' pour éviter les erreurs de syntaxe en sql
     texte_echappe = str(valeur).replace("'", "''")
     return f"'{texte_echappe}'"
-# exemple : "Caisse d'Épargne" -> "'Caisse d''Épargne'" -> VALUES ('Caisse d''Épargne')
 
-# insert into en sql :
+
 def generer_insert_organisation(donnees):
-    org = donnees.get("organisation", {})
-    
+    org = donnees.get("organisation") or {}
+
     nom = formater_valeur_sql(org.get("nom"))
     secteur = formater_valeur_sql(org.get("secteur"))
     pays = formater_valeur_sql(org.get("pays"))
 
-    # requete
-    sql = (
+    return (
         f"INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) "
         f"VALUES ({nom}, {secteur}, {pays});"
     )
-    return sql
+
+
+# TODO : generer_insert_doc n'existait pas dans ton fichier.
+# À écrire quand tu auras le schéma de la table DOCUMENT, par exemple :
+# def generer_insert_doc(donnees, chemin_pdf, res):
+#     ...
 
 
 # ---------------------------------------------------------------- main
 if __name__ == "__main__":
-    dossier_pdfs = Path("./pdfs")
-    fichiers = sorted(dossier_pdfs.iterdir())
+    # seulement les .pdf (évite .DS_Store sur Mac)
+    fichiers = sorted(p for p in DOSSIER_PDFS.iterdir() if p.suffix.lower() == ".pdf")
 
-    nb_ok = 0
-    echecs = []  
+    inserts_orga = []
+    echecs = []
 
     for chemin_pdf in fichiers:
         print(f"\n-- {chemin_pdf.name}")
@@ -292,24 +322,18 @@ if __name__ == "__main__":
             premieres = res["clauses"][:NB_PAGES_ORGA]
             texte = clauses_en_texte(premieres)[:MAX_CHARS_LLM]
 
-            donnees = analyser_avec_llm(texte)
-            insert_organisation = generer_insert_organisation(donnees)
-            with open("organisation.sql", "a",encoding="utf-8") as f:
-                f.write(f"{insert_organisation}\n")
-                f.flush()
-            insert_doc = generer_insert_doc(donnees)
-            with open("doc.sql", "a",encoding="utf-8") as f:
-                f.write(f"{insert_doc}\n")
-                f.flush()
-            nb_ok += 1
-
+            donnees = donnees_pour(chemin_pdf, texte)
+            inserts_orga.append(generer_insert_organisation(donnees))
 
         except Exception as e:
             echecs.append((chemin_pdf.name, str(e)))
             print(f"-- ERREUR : {e}")
 
+    # ------------------------------------------------------------ écriture (mode "w" : pas de doublons)
+    Path("organisation.sql").write_text("\n".join(inserts_orga) + "\n", encoding="utf-8")
+
     # ------------------------------------------------------------ bilan
     print("\n" + "=" * 50)
-    print(f"INSERT générés : {nb_ok}/{len(fichiers)}")
+    print(f"INSERT générés : {len(inserts_orga)}/{len(fichiers)}")
     for nom, raison in echecs:
         print(f"  échec : {nom} -> {raison}")

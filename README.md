@@ -76,3 +76,9 @@ Fonction `inserer_json_en_base(donnees_json)` utilisant `oracledb` :
 3. Insère l'ensemble des clauses associées en une seule opération via `cursor.executemany(...)`.
 
 ---
+
+
+
+
+
+nettoyage des données : normalisation (maj, accents etc) + suppr doublons etc
