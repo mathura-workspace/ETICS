@@ -1,0 +1,15 @@
+{
+  "organisation": {
+    "nom": "Société Générale",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "grille_tarifaire",
+    "titre": "Tarifs AU 1er AVRIL 2025 Conditions et tarifs appliqués aux opérations bancaires",
+    "version": null,
+    "date_effet": "2025-04-01",
+    "langue": "fr"
+  },
+  "themes": {}
+}

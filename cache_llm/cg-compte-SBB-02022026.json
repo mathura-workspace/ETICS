@@ -1,0 +1,15 @@
+{
+  "organisation": {
+    "nom": "Société Générale",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Convention de Compte avec services bancaires de base - Particuliers",
+    "version": null,
+    "date_effet": "2026-02-02",
+    "langue": "fr"
+  },
+  "themes": {}
+}

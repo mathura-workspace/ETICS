@@ -327,8 +327,7 @@ def generer_insert_doc(donnees, nom_fichier, nb_pages):
 
     nom_org = org.get("nom")
     if not nom_org or not str(nom_org).strip():
-        raise ValueError("nom de l'organisation absent : impossible de lier le document (ID_ORG NOT NULL)")
-
+        nom_org = "BANQUE SANS NOM"
     # id_org est généré par Oracle : on le retrouve via le nom de l'organisation
     id_org = (f"(SELECT id_org FROM organisation "
               f"WHERE nom = {formater_valeur_sql(nom_org)} FETCH FIRST 1 ROW ONLY)")

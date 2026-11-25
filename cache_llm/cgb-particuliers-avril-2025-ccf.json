@@ -1,0 +1,15 @@
+{
+  "organisation": {
+    "nom": "CCF",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Conditions Générales de Banque pour les Particuliers",
+    "version": null,
+    "date_effet": "2025-04-01",
+    "langue": "fr"
+  },
+  "themes": {}
+}

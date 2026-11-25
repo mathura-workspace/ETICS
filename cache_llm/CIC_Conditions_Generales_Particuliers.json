@@ -1,0 +1,15 @@
+{
+  "organisation": {
+    "nom": "CIC",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "autre",
+    "titre": "Conditions Générales CIC Clients Particuliers",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  },
+  "themes": {}
+}

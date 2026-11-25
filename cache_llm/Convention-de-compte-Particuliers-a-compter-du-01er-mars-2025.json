@@ -1,0 +1,15 @@
+{
+  "organisation": {
+    "nom": "CAISSE DE CREDIT MUNICIPAL D’AVIGNON",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Convention de compte des particuliers",
+    "version": null,
+    "date_effet": "2025-03-01",
+    "langue": "fr"
+  },
+  "themes": {}
+}

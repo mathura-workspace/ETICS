@@ -1,0 +1,15 @@
+{
+  "organisation": {
+    "nom": "Caisse Fédérale du Crédit Mutuel Océan",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "banque_a_distance",
+    "titre": "Conditions générales des comptes particuliers",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  },
+  "themes": {}
+}

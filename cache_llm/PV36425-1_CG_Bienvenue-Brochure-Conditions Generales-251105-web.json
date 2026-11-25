@@ -1,0 +1,15 @@
+{
+  "organisation": {
+    "nom": "BNP Paribas",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "CONVENTION DE COMPTE DE DÉPÔT",
+    "version": "avril 2026",
+    "date_effet": null,
+    "langue": "fr"
+  },
+  "themes": {}
+}

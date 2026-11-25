@@ -1,0 +1,15 @@
+{
+  "organisation": {
+    "nom": null,
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Conditions générales des comptes particuliers",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  },
+  "themes": {}
+}

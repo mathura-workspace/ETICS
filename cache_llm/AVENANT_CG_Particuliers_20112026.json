@@ -1,0 +1,15 @@
+{
+  "organisation": {
+    "nom": "Caixa Geral de Depósitos",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Modification des Conditions Générales - Convention de gestion de compte Particuliers",
+    "version": null,
+    "date_effet": "2026-11-20",
+    "langue": "fr"
+  },
+  "themes": {}
+}

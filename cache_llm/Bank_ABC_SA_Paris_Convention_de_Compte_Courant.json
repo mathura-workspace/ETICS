@@ -1,0 +1,51 @@
+{
+  "organisation": {
+    "nom": "Bank ABC SA",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Convention de Compte Courant",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  },
+  "themes": {
+    "1": "definitions_objet",
+    "2": "modification_contrat",
+    "3": "definitions_objet",
+    "4": "definitions_objet",
+    "5": "definitions_objet",
+    "6": "definitions_objet",
+    "7": "ouverture_fonctionnement_compte",
+    "8": "ouverture_fonctionnement_compte",
+    "9": "moyens_paiement",
+    "10": "securite_responsabilite",
+    "11": "moyens_paiement",
+    "12": "tarification_frais",
+    "13": "moyens_paiement",
+    "14": "securite_responsabilite",
+    "15": "autre",
+    "16": "tarification_frais",
+    "17": "ouverture_fonctionnement_compte",
+    "18": "moyens_paiement",
+    "19": "securite_responsabilite",
+    "20": "resiliation_cloture",
+    "21": "securite_responsabilite",
+    "22": "resiliation_cloture",
+    "23": "ouverture_fonctionnement_compte",
+    "24": "ouverture_fonctionnement_compte",
+    "25": "ouverture_fonctionnement_compte",
+    "26": "autre",
+    "27": "securite_responsabilite",
+    "28": "resiliation_cloture",
+    "29": "resiliation_cloture",
+    "30": "ouverture_fonctionnement_compte",
+    "31": "reclamation_mediation",
+    "32": "donnees_personnelles",
+    "33": "donnees_personnelles",
+    "34": "autre",
+    "35": "donnees_personnelles"
+  }
+}

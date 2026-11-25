@@ -1,0 +1,49 @@
+{
+  "organisation": {
+    "nom": "BNP Paribas",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "CONVENTION DE COMPTE DE DÉPÔT ADDENDUM AUX CONDITIONS ET TARIFS AU 1ER JANVIER 2027 POUR LES PARTICULIERS",
+    "version": null,
+    "date_effet": "2027-01-01",
+    "langue": "fr"
+  },
+  "themes": {
+    "1": "modification_contrat",
+    "2": "modification_contrat",
+    "3": "resiliation_cloture",
+    "4": "tarification_frais",
+    "5": "ouverture_fonctionnement_compte",
+    "6": "tarification_frais",
+    "7": "tarification_frais",
+    "8": "securite_responsabilite",
+    "9": "tarification_frais",
+    "10": "tarification_frais",
+    "11": "tarification_frais",
+    "12": "tarification_frais",
+    "13": "tarification_frais",
+    "14": "moyens_paiement",
+    "15": "autre",
+    "16": "tarification_frais",
+    "17": "tarification_frais",
+    "18": "tarification_frais",
+    "19": "tarification_frais",
+    "20": "tarification_frais",
+    "21": "tarification_frais",
+    "22": "tarification_frais",
+    "23": "tarification_frais",
+    "24": "autre",
+    "25": "tarification_frais",
+    "26": "tarification_frais",
+    "27": "tarification_frais",
+    "28": "tarification_frais",
+    "29": "tarification_frais",
+    "30": "tarification_frais",
+    "31": "autre",
+    "32": "autre",
+    "33": "autre"
+  }
+}
