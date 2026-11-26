@@ -1,19 +1,14 @@
 {
   "organisation": {
-    "nom": "BNP Paribas, SA",
-    "secteur": "banque",
+    "nom": "BNP Paribas",
+    "secteur": "Banque",
     "pays": "France"
   },
   "document": {
     "type_contrat": "grille_tarifaire",
-    "titre": "Conditions et tarifs coffres-forts",
+    "titre": "Grille Tarifaire Coffres-Forts Monaco",
     "version": "V4",
     "date_effet": "2025-01-01",
     "langue": "fr"
-  },
-  "themes": {
-    "1": "tarification_frais",
-    "2": "tarification_frais",
-    "3": "tarification_frais"
   }
 }

@@ -1,7 +1,7 @@
 {
   "organisation": {
     "nom": "BNP Paribas",
-    "secteur": "Banque",
+    "secteur": "banque",
     "pays": "Monaco"
   },
   "document": {
@@ -10,42 +10,5 @@
     "version": null,
     "date_effet": "2027-01-01",
     "langue": "fr"
-  },
-  "themes": {
-    "1": "modification_contrat",
-    "2": "modification_contrat",
-    "3": "resiliation_cloture",
-    "4": "tarification_frais",
-    "5": "ouverture_fonctionnement_compte",
-    "6": "tarification_frais",
-    "7": "tarification_frais",
-    "8": "tarification_frais",
-    "9": "tarification_frais",
-    "10": "tarification_frais",
-    "11": "tarification_frais",
-    "12": "tarification_frais",
-    "13": "tarification_frais",
-    "14": "moyens_paiement",
-    "15": "tarification_frais",
-    "16": "tarification_frais",
-    "17": "tarification_frais",
-    "18": "tarification_frais",
-    "19": "moyens_paiement",
-    "20": "autre",
-    "21": "autre",
-    "22": "tarification_frais",
-    "23": "moyens_paiement",
-    "24": "tarification_frais",
-    "25": "tarification_frais",
-    "26": "tarification_frais",
-    "27": "autre",
-    "28": "autre",
-    "29": "tarification_frais",
-    "30": "tarification_frais",
-    "31": "tarification_frais",
-    "32": "autre",
-    "33": "autre",
-    "34": "autre",
-    "35": "autre"
   }
 }

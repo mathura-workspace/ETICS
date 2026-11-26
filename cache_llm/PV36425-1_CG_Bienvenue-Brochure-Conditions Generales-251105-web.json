@@ -1,7 +1,7 @@
 {
   "organisation": {
     "nom": "BNP Paribas",
-    "secteur": "Banque",
+    "secteur": "banque",
     "pays": "France"
   },
   "document": {
@@ -10,6 +10,5 @@
     "version": "avril 2026",
     "date_effet": null,
     "langue": "fr"
-  },
-  "themes": {}
+  }
 }

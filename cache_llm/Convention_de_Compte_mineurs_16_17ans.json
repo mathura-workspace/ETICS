@@ -1,15 +1,14 @@
 {
   "organisation": {
     "nom": "Société Générale",
-    "secteur": "Banque",
+    "secteur": "banque",
     "pays": "France"
   },
   "document": {
     "type_contrat": "convention_compte",
-    "titre": "Convention de compte mineurs 16/17 ans",
+    "titre": "Convention de compte mineurs 16-17 ans",
     "version": null,
     "date_effet": null,
     "langue": "fr"
-  },
-  "themes": {}
+  }
 }

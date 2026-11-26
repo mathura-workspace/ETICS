@@ -1,15 +1,14 @@
 {
   "organisation": {
     "nom": "BNP Paribas",
-    "secteur": "banque",
+    "secteur": "Banque",
     "pays": "France"
   },
   "document": {
     "type_contrat": "convention_compte",
-    "titre": "Convention de compte de dépôt Services Bancaires de Base",
+    "titre": "CONVENTION DE COMPTE DE DÉPÔT SERVICES BANCAIRES DE BASE",
     "version": "avril 2019",
     "date_effet": null,
     "langue": "fr"
-  },
-  "themes": {}
+  }
 }

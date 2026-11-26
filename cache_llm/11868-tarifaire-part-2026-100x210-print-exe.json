@@ -1,15 +1,14 @@
 {
   "organisation": {
     "nom": "Banque BCP",
-    "secteur": "Banque",
+    "secteur": "bancaire",
     "pays": "France"
   },
   "document": {
     "type_contrat": "grille_tarifaire",
-    "titre": "Document tarifaire 2026",
+    "titre": "Conditions et tarifs au 1er janvier 2026",
     "version": null,
     "date_effet": "2026-01-01",
     "langue": "fr"
-  },
-  "themes": {}
+  }
 }

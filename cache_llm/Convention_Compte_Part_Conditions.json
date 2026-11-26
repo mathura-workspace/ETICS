@@ -1,7 +1,7 @@
 {
   "organisation": {
     "nom": "CAISSE RÉGIONALE DE CRÉDIT AGRICOLE MUTUEL DU NORD EST",
-    "secteur": "Banque",
+    "secteur": "banque",
     "pays": "France"
   },
   "document": {
@@ -10,46 +10,5 @@
     "version": null,
     "date_effet": null,
     "langue": "fr"
-  },
-  "themes": {
-    "1": "definitions_objet",
-    "2": "definitions_objet",
-    "3": "ouverture_fonctionnement_compte",
-    "4": "ouverture_fonctionnement_compte",
-    "5": "ouverture_fonctionnement_compte",
-    "6": "ouverture_fonctionnement_compte",
-    "7": "ouverture_fonctionnement_compte",
-    "8": "ouverture_fonctionnement_compte",
-    "9": "ouverture_fonctionnement_compte",
-    "10": "donnees_personnelles",
-    "11": "securite_responsabilite",
-    "12": "ouverture_fonctionnement_compte",
-    "13": "ouverture_fonctionnement_compte",
-    "14": "ouverture_fonctionnement_compte",
-    "15": "ouverture_fonctionnement_compte",
-    "16": "autre",
-    "17": "ouverture_fonctionnement_compte",
-    "18": "resiliation_cloture",
-    "19": "ouverture_fonctionnement_compte",
-    "20": "ouverture_fonctionnement_compte",
-    "21": "ouverture_fonctionnement_compte",
-    "22": "moyens_paiement",
-    "23": "autre",
-    "24": "moyens_paiement",
-    "25": "autre",
-    "26": "tarification_frais",
-    "27": "tarification_frais",
-    "28": "autre",
-    "29": "resiliation_cloture",
-    "30": "modification_contrat",
-    "31": "reclamation_mediation",
-    "32": "reclamation_mediation",
-    "33": "modification_contrat",
-    "34": "securite_responsabilite",
-    "35": "securite_responsabilite",
-    "36": "autre",
-    "37": "autre",
-    "38": "autre",
-    "39": "autre"
   }
 }

@@ -4,5 +4,11 @@
     "secteur": "banque",
     "pays": "France"
   },
-  "themes": {}
+  "document": {
+    "type_contrat": "contrat_carte",
+    "titre": "Fonctionnement des cartes bancaires et services associés",
+    "version": null,
+    "date_effet": "2022-05-15",
+    "langue": "fr"
+  }
 }
