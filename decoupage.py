@@ -35,11 +35,6 @@ PAUSE_ENTRE_APPELS = 8  # secondes de pause après chaque appel LLM (lisse le TP
 TYPES_CONTRAT = ("convention_compte", "contrat_carte", "grille_tarifaire",
                  "banque_a_distance", "contrat_pret", "autre")  # = CHECK de la table documents
 
-THEMES = ("definitions_objet", "ouverture_fonctionnement_compte", "moyens_paiement",
-          "tarification_frais", "securite_responsabilite", "modification_contrat",
-          "resiliation_cloture", "donnees_personnelles", "reclamation_mediation", "autre")
-MAX_CLAUSES_LLM = 60   # nombre max de clauses dans le plan envoyé au LLM (au-delà : thème NULL)
-
 DOSSIER_PDFS = Path("./pdfs")
 DOSSIER_CACHE = Path("./cache_llm")
 
@@ -245,28 +240,13 @@ def clauses_en_texte(clauses):
 load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
-
-def plan_pour_llm(clauses):
-    """Plan compact du document : 'ordre | article | titre (ou début du texte)', une ligne par clause."""
-    lignes = []
-    for c in clauses[:MAX_CLAUSES_LLM]:
-        libelle = (c["titre"] or c["texte"][:80]).replace("\n", " ")
-        lignes.append(f"{c['ordre']} | {c['article'] or '?'} | {libelle[:80]}")
-    return "\n".join(lignes)
-
-
-def analyser_avec_llm(texte, nom_fichier, plan, max_essais=MAX_ESSAIS):
+def analyser_avec_llm(texte, nom_fichier, max_essais=MAX_ESSAIS):
     """Appel LLM avec réessai automatique en cas d'erreur 429 (rate limit)."""
-    liste_themes = ", ".join(THEMES)
     prompt = f"""
     Voici le début d'un document bancaire (premières clauses).
     Nom du fichier : {nom_fichier}
 
     {texte}
-
-    Voici le plan complet du document (numéro | article | titre ou début du texte) :
-
-    {plan}
 
     Extrais les informations sous forme d'un objet JSON strict respectant la structure suivante :
 
@@ -282,14 +262,10 @@ def analyser_avec_llm(texte, nom_fichier, plan, max_essais=MAX_ESSAIS):
         "version": "Version ou référence du document (ex : 'v2', 'septembre 2021'), sinon null",
         "date_effet": "Date d'entrée en vigueur au format YYYY-MM-DD, sinon null",
         "langue": "Code langue ISO sur 2 lettres (ex : fr, en)"
-      }},
-      "themes": {{
-        "<numéro de la clause>": "<thème de la clause>"
       }}
     }}
 
     Règles :
-    - themes : une entrée par numéro du plan ci-dessus, avec comme valeur exactement l'un de ces thèmes : {liste_themes}. Utilise "autre" si aucun ne convient.
     - Si une information n'apparaît pas dans le texte, mets null.
     - type_contrat doit être exactement l'une des valeurs listées ; en cas de doute, utilise "autre".
     - date_effet : uniquement une date complète au format YYYY-MM-DD ; si seul le mois ou l'année est connu, mets null.
@@ -316,7 +292,7 @@ def analyser_avec_llm(texte, nom_fichier, plan, max_essais=MAX_ESSAIS):
 
 
 # ---------------------------------------------------------------- cache LLM
-def donnees_pour(chemin_pdf, texte, plan):
+def donnees_pour(chemin_pdf, texte):
     """Retourne la réponse du LLM pour ce PDF, depuis le cache si elle existe."""
     DOSSIER_CACHE.mkdir(exist_ok=True)
     fichier_cache = DOSSIER_CACHE / (chemin_pdf.stem + ".json")
@@ -324,12 +300,11 @@ def donnees_pour(chemin_pdf, texte, plan):
     if fichier_cache.exists():
         donnees = json.loads(fichier_cache.read_text(encoding="utf-8"))
         # ancien cache (avant documents / clause) : clés manquantes -> on refait l'appel
-        if "document" in donnees and "themes" in donnees:
+        if "document" in donnees:
             print("-- (cache)")
             return donnees
 
-    donnees = analyser_avec_llm(texte, chemin_pdf.name, plan)
-    donnees.setdefault("themes", {})   # évite de refaire l'appel à chaque run si le LLM l'omet
+    donnees = analyser_avec_llm(texte, chemin_pdf.name)
     # on sauvegarde tout de suite : si ça plante plus loin, rien n'est perdu
     fichier_cache.write_text(json.dumps(donnees, ensure_ascii=False, indent=2), encoding="utf-8")
     time.sleep(PAUSE_ENTRE_APPELS)  # lisse le TPM (uniquement après un vrai appel)
@@ -427,13 +402,10 @@ def formater_clob_sql(texte, taille=1000):
     return " || ".join(morceaux)
 
 
-def generer_insert_clause(clause, nom_fichier, theme):
+def generer_insert_clause(clause, nom_fichier):
     # id_doc est généré par Oracle : on le retrouve via le nom du fichier
     id_doc = (f"(SELECT id_doc FROM documents "
               f"WHERE nom_fichier = {formater_valeur_sql(nom_fichier[:255])} FETCH FIRST 1 ROW ONLY)")
-
-    if theme is not None and theme not in THEMES:
-        theme = "autre"
 
     article = clause.get("article")
     titre = clause.get("titre")
@@ -441,12 +413,12 @@ def generer_insert_clause(clause, nom_fichier, theme):
     page_fin = clause.get("page_fin")
 
     return (
-        f"INSERT INTO CLAUSE (ID_DOC, ORDRE, ARTICLE, TITRE, PAGE_DEBUT, PAGE_FIN, TEXTE, CATEGORIE_THEME) "
+        f"INSERT INTO CLAUSE (ID_DOC, ORDRE, ARTICLE, TITRE, PAGE_DEBUT, PAGE_FIN, TEXTE) "
         f"VALUES ({id_doc}, {int(clause['ordre'])}, "
         f"{formater_valeur_sql(str(article)[:50] if article else None)}, "
         f"{formater_valeur_sql(str(titre)[:255] if titre else None)}, "
         f"{page_debut if page_debut else 'NULL'}, {page_fin if page_fin else 'NULL'}, "
-        f"{formater_clob_sql(clause['texte'])}, {formater_valeur_sql(theme)});"
+        f"{formater_clob_sql(clause['texte'])});"
     )
 
 
@@ -470,14 +442,12 @@ if __name__ == "__main__":
             premieres = res["clauses"][:NB_PAGES_ORGA]
             texte = clauses_en_texte(premieres)[:MAX_CHARS_LLM]
 
-            plan = plan_pour_llm(res["clauses"])
-            donnees = donnees_pour(chemin_pdf, texte, plan)
+            donnees = donnees_pour(chemin_pdf, texte)
 
             # le doc d'abord : il lève une erreur si l'organisation n'a pas de nom
             insert_doc = generer_insert_doc(donnees, chemin_pdf.name, res["nb_pages"])
-            themes = donnees.get("themes") or {}
             insert_clauses = [
-                generer_insert_clause(c, chemin_pdf.name, themes.get(str(c["ordre"])))
+                generer_insert_clause(c, chemin_pdf.name)
                 for c in res["clauses"]
             ]
 
