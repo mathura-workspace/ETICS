@@ -35,10 +35,6 @@ PAUSE_ENTRE_APPELS = 8  # secondes de pause après chaque appel LLM (lisse le TP
 TYPES_CONTRAT = ("convention_compte", "contrat_carte", "grille_tarifaire",
                  "banque_a_distance", "contrat_pret", "autre")  # = CHECK de la table documents
 
-THEMES = ("definitions_objet", "ouverture_fonctionnement_compte", "moyens_paiement",
-          "tarification_frais", "securite_responsabilite", "modification_contrat",
-          "resiliation_cloture", "donnees_personnelles", "reclamation_mediation", "autre")
-
 DOSSIER_PDFS = Path("./pdfs")
 DOSSIER_CACHE = Path("./cache_llm")
 
@@ -406,13 +402,10 @@ def formater_clob_sql(texte, taille=1000):
     return " || ".join(morceaux)
 
 
-def generer_insert_clause(clause, nom_fichier, theme):
+def generer_insert_clause(clause, nom_fichier):
     # id_doc est généré par Oracle : on le retrouve via le nom du fichier
     id_doc = (f"(SELECT id_doc FROM documents "
               f"WHERE nom_fichier = {formater_valeur_sql(nom_fichier[:255])} FETCH FIRST 1 ROW ONLY)")
-
-    if theme is not None and theme not in THEMES:
-        theme = "autre"
 
     article = clause.get("article")
     titre = clause.get("titre")
@@ -420,12 +413,12 @@ def generer_insert_clause(clause, nom_fichier, theme):
     page_fin = clause.get("page_fin")
 
     return (
-        f"INSERT INTO CLAUSE (ID_DOC, ORDRE, ARTICLE, TITRE, PAGE_DEBUT, PAGE_FIN, TEXTE, CATEGORIE_THEME) "
+        f"INSERT INTO CLAUSE (ID_DOC, ORDRE, ARTICLE, TITRE, PAGE_DEBUT, PAGE_FIN, TEXTE) "
         f"VALUES ({id_doc}, {int(clause['ordre'])}, "
         f"{formater_valeur_sql(str(article)[:50] if article else None)}, "
         f"{formater_valeur_sql(str(titre)[:255] if titre else None)}, "
         f"{page_debut if page_debut else 'NULL'}, {page_fin if page_fin else 'NULL'}, "
-        f"{formater_clob_sql(clause['texte'])}, {formater_valeur_sql(theme)});"
+        f"{formater_clob_sql(clause['texte'])});"
     )
 
 
