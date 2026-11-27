@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Rothschild Martin Maurel",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "CONVENTION DE COMPTE COURANT Conditions Générales",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

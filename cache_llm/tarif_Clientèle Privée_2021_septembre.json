@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Banque Bami",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "grille_tarifaire",
+    "titre": "CONDITIONS & TARIFS TTC",
+    "version": "septembre 2021",
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

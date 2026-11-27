@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Banque BCP",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Convention de compte courant",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

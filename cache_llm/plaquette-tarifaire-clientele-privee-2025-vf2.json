@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Banque Palatine",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "grille_tarifaire",
+    "titre": "CONDITIONS TARIFAIRES CLIENTÈLE BANQUE PRIVÉE À COMPTER DU 1ER JANVIER 2025",
+    "version": "v2",
+    "date_effet": "2025-01-01",
+    "langue": "fr"
+  }
+}

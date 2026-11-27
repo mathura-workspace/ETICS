@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "PayPal (Europe) S.à r.l. et Cie, S.C.A.",
+    "secteur": "services financiers",
+    "pays": "Belgique"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Conditions générales du contrat conclu entre vous et PayPal",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

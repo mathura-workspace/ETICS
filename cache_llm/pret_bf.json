@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Banque de France",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "autre",
+    "titre": "LE RÉFÉRENTIEL DES FINANCEMENTS DES ENTREPRISES",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

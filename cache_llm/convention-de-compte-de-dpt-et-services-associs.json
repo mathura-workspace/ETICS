@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": null,
+    "secteur": "bancaire",
+    "pays": null
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "CONVENTION DE COMPTE DE DÉPÔT ET SERVICES ASSOCIÉS",
+    "version": null,
+    "date_effet": "2021-03-01",
+    "langue": "fr"
+  }
+}

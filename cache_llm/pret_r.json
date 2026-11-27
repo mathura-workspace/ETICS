@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "BANQUE CIC NORD OUEST",
+    "secteur": "bancaire",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "contrat_pret",
+    "titre": "Contrat de crédit",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

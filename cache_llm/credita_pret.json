@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Caisse Régionale de Crédit AGRICOLE MUTUEL DE LOIRE HAUTE-LOIRE",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "contrat_pret",
+    "titre": "CONTRAT DE PRET",
+    "version": null,
+    "date_effet": "2021-06-24",
+    "langue": "fr"
+  }
+}

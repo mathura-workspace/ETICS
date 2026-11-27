@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Caisse d’Epargne Hauts de France",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "CONVENTION DE COMPTE COURANT",
+    "version": null,
+    "date_effet": "2023-02-01",
+    "langue": "fr"
+  }
+}

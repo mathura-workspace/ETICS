@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "BOURSORAMA",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "autre",
+    "titre": "Conditions Générales",
+    "version": null,
+    "date_effet": "2026-04-15",
+    "langue": "fr"
+  }
+}

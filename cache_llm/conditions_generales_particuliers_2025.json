@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Crédit Mutuel Maine-Anjou, Basse-Normandie",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "autre",
+    "titre": "Conditions Générales des Produits et Services à usage des Particuliers",
+    "version": null,
+    "date_effet": "2025-10-01",
+    "langue": "fr"
+  }
+}

@@ -418,7 +418,7 @@ def generer_insert_clause(clause, nom_fichier):
         f"{formater_valeur_sql(str(article)[:50] if article else None)}, "
         f"{formater_valeur_sql(str(titre)[:255] if titre else None)}, "
         f"{page_debut if page_debut else 'NULL'}, {page_fin if page_fin else 'NULL'}, "
-        f"{formater_clob_sql(clause['texte'])});"
+        f"{formater_clob_sql(clause['texte'])})"
     )
 
 

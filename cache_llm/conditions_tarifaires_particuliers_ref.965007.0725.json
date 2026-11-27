@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": null,
+    "secteur": "banque",
+    "pays": null
+  },
+  "document": {
+    "type_contrat": "grille_tarifaire",
+    "titre": "Conditions tarifaires particuliers",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

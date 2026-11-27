@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": null,
+    "secteur": "banque",
+    "pays": null
+  },
+  "document": {
+    "type_contrat": "grille_tarifaire",
+    "titre": "Conditions et tarifs appliqués aux opérations bancaires PARTICULIERS",
+    "version": null,
+    "date_effet": "2026-04-01",
+    "langue": "fr"
+  }
+}

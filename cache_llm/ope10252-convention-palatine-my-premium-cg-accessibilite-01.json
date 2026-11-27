@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Banque Palatine",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "autre",
+    "titre": "Convention My Premium",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Société Générale",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "contrat_pret",
+    "titre": "CONTRAT DE PRET A TAUX DE MARCHE",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

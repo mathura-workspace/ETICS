@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": null,
+    "secteur": "banque",
+    "pays": null
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "CONVENTION DE COMPTE COURANT CONDITIONS GENERALES PERSONNES MORALES & PROFESSIONNELS",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

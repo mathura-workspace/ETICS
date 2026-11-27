@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Caisse Régionale de Crédit Agricole Mutuel de Paris et d’Ile-de-France",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "CONVENTION DE COMPTE PARTICULIERS",
+    "version": null,
+    "date_effet": "2018-06-11",
+    "langue": "fr"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Caisse des Dépôts",
+    "secteur": null,
+    "pays": null
+  },
+  "document": {
+    "type_contrat": "contrat_pret",
+    "titre": "Le contrat",
+    "version": null,
+    "date_effet": null,
+    "langue": "fr"
+  }
+}

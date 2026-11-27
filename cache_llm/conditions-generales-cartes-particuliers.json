@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Banque Populaire du Nord",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "contrat_carte",
+    "titre": "Conditions générales de fonctionnement des cartes",
+    "version": null,
+    "date_effet": "2025-06-24",
+    "langue": "fr"
+  }
+}

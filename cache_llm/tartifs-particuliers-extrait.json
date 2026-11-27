@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Crédit Agricole",
+    "secteur": "bancaire",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "grille_tarifaire",
+    "titre": "Tarifs particuliers",
+    "version": "septembre 2020",
+    "date_effet": "2020-01-01",
+    "langue": "fr"
+  }
+}

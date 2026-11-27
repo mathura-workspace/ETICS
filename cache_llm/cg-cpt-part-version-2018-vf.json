@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Banque Populaire Auvergne Rhône Alpes",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Conditions Générales des Conventions de Compte de Dépôt et Services Associés",
+    "version": "2018",
+    "date_effet": "2018-01-10",
+    "langue": "fr"
+  }
+}

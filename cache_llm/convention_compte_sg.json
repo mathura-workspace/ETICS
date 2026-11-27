@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Société Générale",
+    "secteur": "Banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Convention de compte et de services particuliers",
+    "version": null,
+    "date_effet": "2019-03-01",
+    "langue": "fr"
+  }
+}

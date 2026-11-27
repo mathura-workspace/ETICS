@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "Société Générale",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Convention de Compte et de Services Particuliers PARTICULIERS Conditions Générales",
+    "version": null,
+    "date_effet": "2026-06-21",
+    "langue": "fr"
+  }
+}
