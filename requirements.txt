@@ -2,3 +2,4 @@ pymupdf
 groq
 python-dotenv
 oracledb
+pandas
