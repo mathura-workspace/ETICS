@@ -1,0 +1,14 @@
+{
+  "organisation": {
+    "nom": "La Banque Postale",
+    "secteur": "banque",
+    "pays": "France"
+  },
+  "document": {
+    "type_contrat": "convention_compte",
+    "titre": "Convention de Compte Courant Postal",
+    "version": null,
+    "date_effet": "2025-01-01",
+    "langue": "fr"
+  }
+}
