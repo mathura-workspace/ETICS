@@ -201,7 +201,7 @@ def decouper_par_taille(lignes, taille=TAILLE_CHUNK):
     for l in lignes:
         buf.append(l)
         longueur += len(l["texte"]) + 1
-        fin_phrase = l["texte"].endswith((".", ";", ":"))
+        fin_phrase = l["texte"].endswith((".", ";"))
         if (longueur >= taille and fin_phrase) or longueur >= taille * 1.5:
             vider()
     vider()
