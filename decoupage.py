@@ -338,7 +338,7 @@ def generer_insert_organisation(donnees):
 
     return (
         f"INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) "
-        f"VALUES ({nom}, {secteur}, {pays});"
+        f"VALUES ({nom}, {secteur}, {pays})"
     )
 
 
@@ -358,7 +358,7 @@ def generer_insert_doc(donnees, nom_fichier, nb_pages):
     nom_org = nom_organisation(donnees)
     # id_org est généré par Oracle : on le retrouve via le nom de l'organisation
     id_org = (f"(SELECT id_org FROM organisation "
-              f"WHERE nom = {formater_valeur_sql(nom_org)} FETCH FIRST 1 ROW ONLY)")
+              f"WHERE nom = {(formater_valeur_sql(nom_org)).upper()} FETCH FIRST 1 ROW ONLY)")
 
     type_contrat = doc.get("type_contrat")
     if type_contrat not in TYPES_CONTRAT:       # respecte le CHECK de la table
@@ -381,7 +381,7 @@ def generer_insert_doc(donnees, nom_fichier, nb_pages):
         f"VALUES ({id_org}, {formater_valeur_sql(type_contrat)}, {formater_valeur_sql(titre[:255])}, "
         f"{formater_valeur_sql(version)}, {_date_oracle(doc.get('date_effet'))}, "
         f"{formater_valeur_sql(format_)}, {nb_pages_sql}, {formater_valeur_sql(langue)}, "
-        f"{formater_valeur_sql(nom_fichier[:255])});"
+        f"{formater_valeur_sql(nom_fichier[:255])})"
     )
 
 
@@ -405,7 +405,7 @@ def formater_clob_sql(texte, taille=1000):
 def generer_insert_clause(clause, nom_fichier):
     # id_doc est généré par Oracle : on le retrouve via le nom du fichier
     id_doc = (f"(SELECT id_doc FROM documents "
-              f"WHERE nom_fichier = {formater_valeur_sql(nom_fichier[:255])} FETCH FIRST 1 ROW ONLY)")
+              f"WHERE nom_fichier = {(formater_valeur_sql(nom_fichier[:255])).upper()} FETCH FIRST 1 ROW ONLY)")
 
     article = clause.get("article")
     titre = clause.get("titre")

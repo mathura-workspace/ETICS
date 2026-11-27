@@ -1,42 +1,42 @@
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque BCP', 'bancaire', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Régionale de Crédit Agricole Mutuel de Lorraine', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CGLCCHQ', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BANQUE SANS NOM', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Richelieu', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Fédérale du Crédit Mutuel Océan', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse d’Epargne et de Prévoyance Grand Est Europe', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caixa Geral de Depósitos', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Bank ABC SA', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('La Banque Postale', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Populaire', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BoursoBank', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BNP Paribas', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Populaire Occitane', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Coopérative et Locale', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque de Savoie', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Transatlantique', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Société Générale', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Populaire Auvergne Rhône Alpes', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CCF', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CIC Monaco', 'Banque', 'Monaco');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CIC', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Populaire du Nord', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BOURSORAMA', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Crédit Mutuel Maine-Anjou, Basse-Normandie', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Delubac & Cie', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CAISSE DE CREDIT MUNICIPAL D’AVIGNON', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse d’Epargne Hauts de France', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Régionale de Crédit Agricole Mutuel de Paris et d’Ile-de-France', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CAISSE RÉGIONALE DE CRÉDIT AGRICOLE MUTUEL DU NORD EST', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Régionale de Crédit Agricole Mutuel Centre Ouest', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Rothschild Martin Maurel', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Régionale de Crédit AGRICOLE MUTUEL DE LOIRE HAUTE-LOIRE', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('PayPal (Europe) S.à r.l. et Cie, S.C.A.', 'services financiers', 'Belgique');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse des Dépôts', NULL, NULL);
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Palatine', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque de Chine', 'bancaire', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque de France', 'Banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BANQUE CIC NORD OUEST', 'bancaire', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BNP PARIBAS', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Bami', 'banque', 'France');
-INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Crédit Agricole', 'bancaire', 'France');
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque BCP', 'bancaire', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Régionale de Crédit Agricole Mutuel de Lorraine', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CGLCCHQ', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BANQUE SANS NOM', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Richelieu', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Fédérale du Crédit Mutuel Océan', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse d’Epargne et de Prévoyance Grand Est Europe', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caixa Geral de Depósitos', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Transatlantique', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Bank ABC SA', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Société Générale', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BNP Paribas', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CIC Monaco', 'Banque', 'Monaco')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CIC', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Delubac & Cie', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CAISSE DE CREDIT MUNICIPAL D’AVIGNON', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CAISSE RÉGIONALE DE CRÉDIT AGRICOLE MUTUEL DU NORD EST', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque de Chine', 'bancaire', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BNP PARIBAS', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('La Banque Postale', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Populaire', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BoursoBank', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Populaire Occitane', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Coopérative et Locale', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque de Savoie', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Populaire Auvergne Rhône Alpes', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('CCF', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Populaire du Nord', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BOURSORAMA', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Crédit Mutuel Maine-Anjou, Basse-Normandie', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse d’Epargne Hauts de France', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Régionale de Crédit Agricole Mutuel de Paris et d’Ile-de-France', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Régionale de Crédit Agricole Mutuel Centre Ouest', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Rothschild Martin Maurel', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse Régionale de Crédit AGRICOLE MUTUEL DE LOIRE HAUTE-LOIRE', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('PayPal (Europe) S.à r.l. et Cie, S.C.A.', 'services financiers', 'Belgique')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Caisse des Dépôts', NULL, NULL)
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Palatine', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque de France', 'Banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('BANQUE CIC NORD OUEST', 'bancaire', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Banque Bami', 'banque', 'France')
+INSERT INTO ORGANISATION (NOM, SECTEUR, PAYS) VALUES ('Crédit Agricole', 'bancaire', 'France')
