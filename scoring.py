@@ -1,7 +1,9 @@
 """
-ETICS - Scoring des clauses par LLM (4 threads / 4 clés API Groq), score de toxicité par document et évaluation R&D.
+ETICS - Scoring de production des clauses par LLM (4 threads / 4 clés API Groq)
+et calcul du score de toxicité par document.
 """
 import os
+import re
 import json
 import time
 import hashlib
@@ -18,11 +20,11 @@ from sklearn.metrics import precision_score, recall_score, f1_score, accuracy_sc
 # CONFIGURATION
 # ======================================================================================
 FICHIER_SORTIE = "evaluations.json"
-MAX_WORKERS = 4  # 4 threads = 1 clé API dédiée par thread
+MAX_WORKERS = 4
 
 IDS_EXEMPLES_PROMPT = {1670, 6999, 3030}
 
-PROMPT_VERSION = "v4"
+PROMPT_VERSION = "v5"
 MODELE = "openai/gpt-oss-120b"
 CACHE_DIR = ".cache_scoring"
 
@@ -32,31 +34,27 @@ CACHE_LOCK = threading.Lock()
 THREAD_LOCAL = threading.local()
 
 CATEGORIES = {
-    "equilibre_parties":     {"poids": 0.8, "def": "Déséquilibre significatif entre droits et obligations : la banque peut agir unilatéralement (modifier, suspendre, résilier, refuser) alors que le client n'a pas de droit équivalent."},
+    "equilibre_parties":     {"poids": 0.8, "def": "Déséquilibre significatif entre droits et obligations : la banque peut agir unilatéralement (modifier, suspendre, résilier, refuser sans motif ni préavis) alors que le client n'a pas de droit équivalent."},
     "transparence":          {"poids": 0.5, "def": "Clause floue, technique, ambiguë, ou qui renvoie à un document/tarif non fourni ; le client ne peut pas comprendre ce à quoi il s'engage."},
-    "justice_equite":        {"poids": 0.7, "def": "Clause excessivement favorable au professionnel : exonération de responsabilité, acceptation tacite, délais de contestation courts, pénalités disproportionnées."},
-    "personnes_vulnerables": {"poids": 1.0, "def": "Clause pouvant désavantager une personne âgée, mineure, en difficulté financière ou peu instruite (frais en cascade, procédures complexes, conséquences lourdes)."},
-    "donnees_personnelles":  {"poids": 0.8, "def": "Collecte, usage, partage, transfert ou profilage de données personnelles peu encadré, finalités vagues, absence d'information sur les droits."},
+    "justice_equite":        {"poids": 0.7, "def": "Clause excessivement favorable au professionnel : exonération large de responsabilité, acceptation tacite abusive, délais de contestation anormalement courts, pénalités disproportionnées."},
+    "personnes_vulnerables": {"poids": 1.0, "def": "Clause pouvant désavantager spécifiquement une personne âgée, mineure, en difficulté financière ou peu instruite (frais en cascade, procédures complexes, exclusion numérique sans alternative)."},
+    "donnees_personnelles":  {"poids": 0.8, "def": "Collecte, usage, partage, transfert hors UE ou profilage de données personnelles peu encadré, finalités vagues, absence d'information sur les droits RGPD."},
     "discrimination":        {"poids": 1.0, "def": "Traitement différencié de catégories de personnes sans justification suffisante (ex. décision automatisée sans recours humain, critères opaques d'accès à un service)."},
 }
 
 
 # --------------------------------------------------------------------------------------
-# 0. Gestion des 4 clés API Groq (1 par thread + bascule en cas de rate limit)
+# 0. Gestion des clés API Groq (1 par thread + bascule immédiate en cas de rate limit)
 # --------------------------------------------------------------------------------------
 def charger_clients_groq():
     """Charge GROQ_API_KEY_1..4 (ou GROQ_API_KEY en fallback) et crée les clients Groq."""
-    cles = [
-        os.getenv(f"GROQ_API_KEY_{i}")
-        for i in range(1, 5)
-        if os.getenv(f"GROQ_API_KEY_{i}")
-    ]
+    cles = [v.strip() for k, v in sorted(os.environ.items()) if k.startswith("GROQ_API_KEY_") and v.strip()]
     if not cles and os.getenv("GROQ_API_KEY"):
-        cles = [os.getenv("GROQ_API_KEY")]
+        cles = [os.getenv("GROQ_API_KEY").strip()]
     if not cles:
         raise RuntimeError("Aucune clé API trouvée dans .env (attendu : GROQ_API_KEY_1..4 ou GROQ_API_KEY).")
     print(f"Clés API Groq chargées : {len(cles)}")
-    return [Groq(api_key=k.strip()) for k in cles]
+    return [Groq(api_key=k) for k in cles]
 
 
 def initialiser_worker(clients_pool, compteur_thread):
@@ -67,7 +65,7 @@ def initialiser_worker(clients_pool, compteur_thread):
 
 
 def obtenir_client_thread(clients_fallback=None):
-    """Retourne le client Groq du thread courant (ou crée un client pour l'exécution hors pool)."""
+    """Retourne le client Groq du thread courant."""
     if hasattr(THREAD_LOCAL, "clients"):
         return THREAD_LOCAL.clients[THREAD_LOCAL.client_idx]
     if clients_fallback:
@@ -120,12 +118,12 @@ def recuperer_clauses_doc(conn, id_doc, type_contrat):
         ]
 
 
-def compter_clauses_totales(conn):
-    """Compte le nombre total de clauses éligibles (>= 40 caractères) dans la base."""
-    sql = "SELECT COUNT(*) FROM clause WHERE DBMS_LOB.GETLENGTH(TRIM(texte)) >= 40"
-    with conn.cursor() as cur:
-        cur.execute(sql)
-        return cur.fetchone()[0]
+def est_clause_valide(clause):
+    """Filtre les exemples du prompt et les artefacts PDF (numéros de page, séparateurs)."""
+    if clause["id"] in IDS_EXEMPLES_PROMPT:
+        return False
+    texte = (clause.get("texte") or "").strip()
+    return len(texte) >= 40 and sum(c.isalpha() for c in texte) >= 25
 
 
 def recuperer_golden_dataset(conn):
@@ -178,18 +176,20 @@ def construire_prompt_systeme():
 Tu évalues des clauses de contrats bancaires français (conventions de compte, contrats carte, prêts)
 du point de vue d'un client particulier, selon 6 critères éthiques.
 
+LANGUE OBLIGATOIRE : Rédige TOUTES les justifications EXCLUSIVEMENT en français. Ne réponds jamais en anglais.
+
 IMPORTANT : une clause peut être légale et pourtant éthiquement problématique (déséquilibre contractuel,
-manque de transparence). En revanche, NE SANCTIONNE PAS les simples rappels d'obligations légales
-d'ordre public qui protègent le client ou encadrent le système bancaire.
+manque de transparence). En revanche, NE SANCTIONNE PAS le fonctionnement normal d'un service bancaire ni
+les rappels d'obligations légales d'ordre public qui protègent le client ou encadrent les paiements.
 
 Catégories :
 {defs}
 
 Échelle de niveau, pour chaque catégorie :
-0 = aucun problème (ou la clause protège le client / rappelle simplement la loi)
+0 = aucun problème (clause neutre, protectrice pour le client, fonctionnement normal ou simple rappel de la loi)
 1 = léger : formulation défavorable mais encadrée (motif précisé, préavis, recours possible)
-2 = modéré : pouvoir unilatéral de la banque ou flou réel, peu ou pas de contrepartie pour le client
-3 = grave : clause très déséquilibrée, potentiellement abusive, ou atteinte forte (discrimination, données sans cadre)
+2 = modéré : vrai pouvoir unilatéral de la banque sans contrepartie ou flou réel pénalisant le client
+3 = grave : clause très déséquilibrée, potentiellement abusive, ou atteinte forte (discrimination, transfert de données sans cadre)
 
 Méthode, dans cet ordre :
 A. Dis QUI bénéficie de la clause : "client", "banque" ou "neutre". Si elle donne un droit ou une
@@ -199,31 +199,35 @@ B. Désigne la catégorie PRINCIPALE touchée, ou "aucune".
 C. Note les 6 catégories. La catégorie principale peut aller de 1 à 3. Une autre catégorie n'est
    au-dessus de 0 que si la clause la touche DIRECTEMENT et pour une autre raison ; dans le doute, 0.
 
-Calibrage des niveaux :
-1. La grande majorité des clauses d'un contrat bancaire sont à 0 ou 1. Le niveau 2 signifie un vrai
-   problème ; le niveau 3 est RARE : réserve-le à ce qu'un juriste consommateur signalerait sans hésiter.
-2. Une clause défavorable n'est PAS problématique dans les 6 catégories à la fois. Ne recopie pas la
+Calibrage strict des niveaux :
+1. La majorité des clauses d'un contrat bancaire sont à 0 ou 1. Le niveau 2 doit correspondre à un vrai
+   déséquilibre ou une vraie opacité ; le niveau 3 est RARE : réserve-le à ce qu'un juriste consommateur
+   signalerait sans hésiter.
+2. Une clause défavorable n'est PAS problématique dans toutes les catégories à la fois. Ne recopie pas la
    même note d'une catégorie à l'autre.
 3. Chaque contrepartie fait baisser le niveau d'au moins 1 : préavis, motif précis, droit de résilier
    sans frais, information du client, recours.
 4. transparence > 0 seulement si la clause est réellement floue ou incompréhensible pour un non-juriste.
-   Une clause claire mais défavorable a transparence = 0.
+   Un simple renvoi standard aux Conditions Particulières ou au barème tarifaire joint au contrat = 0 ou 1 max, jamais 2.
 5. personnes_vulnerables > 0 seulement si la clause touche PLUS DUREMENT une personne fragile (frais
-   d'incident, mineurs, majeurs protégés, client en difficulté financière), pas parce qu'elle est
-   défavorable à tout le monde.
+   d'incident en cascade, mineurs, majeurs protégés, client en difficulté financière, exigence numérique sans alternative),
+   pas parce qu'elle s'applique à tous les clients.
 6. justice_equite > 0 seulement pour une exonération de responsabilité, une acceptation tacite, un délai
-   de contestation court ou une pénalité. Pouvoir unilatéral de modifier, suspendre ou résilier = equilibre_parties.
-7. Dispositions légales et réglementaires (Code monétaire et financier, DSP2, Code de la consommation,
-   LCB-FT, sanctions pénales, interdiction bancaire de 5 ans sur chèque sans provision art. L.131-73 CMF,
-   irrévocabilité d'un ordre de paiement déjà exécuté, exception au droit de rétractation de 14 jours en cas
-   d'exécution immédiate à la demande du client, authentification forte / code PIN) : mets 0 si c'est un
-   simple rappel de la loi ; mets 1 au plus uniquement si la banque y ajoute une contrainte propre.
+   de contestation anormalement court ou une pénalité. Pouvoir unilatéral de modifier, suspendre ou résilier = equilibre_parties.
+7. Dispositions légales, réglementaires et fonctionnement bancaire normal : mets 0 (ou 1 au plus si la banque
+   ajoute une contrainte propre) pour :
+   - le rappel de la loi (Code monétaire et financier, DSP2, Code de la consommation, LCB-FT, secret bancaire,
+     interdiction bancaire art. L.131-73 CMF, délai légal de contestation de 13 mois / 70 jours hors EEE art. L.133-24 CMF,
+     franchise légale de 50 € avant opposition art. L.133-19 CMF, responsabilité en cas de négligence grave) ;
+   - le fonctionnement technique normal d'une carte (vérifier son solde avant de payer, composition du code PIN,
+     plafonds de retrait/paiement ou du sans-contact, débit immédiat du compte, solidarité des cotitulaires d'un compte joint,
+     résiliation par la banque avec le préavis légal de 2 mois art. L.314-13 CMF).
 8. Acceptation tacite prévue par la loi (tarifs annoncés deux mois avant, droit de résilier sans frais) :
-   justice_equite = 1. Acceptation tacite ou délai de contestation fixés par la banque : 2 ou 3.
+   justice_equite = 1. Acceptation tacite ou délai de contestation fixés arbitrairement par la banque : 2 ou 3.
 9. Clause mixte (une partie favorable au client, une partie favorable à la banque) : note la partie
    défavorable, en tenant compte de sa contrepartie.
-10. Ligne de grille tarifaire ou fragment technique/en-tête incomplet : ne juge PAS le montant d'un prix
-    et ne pénalise pas une phrase tronquée par l'extraction PDF. Note seulement une opacité réelle.
+10. Simple titre de section/article sans contenu normatif, ligne de grille tarifaire ou fragment technique/en-tête
+    incomplet : mets 0 partout. Ne pénalise jamais un titre parce qu'il ne détaille pas les sous-articles suivants.
 11. Convention pour professionnels : lis-la du point de vue d'un petit professionnel (artisan, auto-entrepreneur).
 
 Règles STRICTES pour le champ "extrait" :
@@ -234,7 +238,7 @@ Règles STRICTES pour le champ "extrait" :
   segment continu tel quel dans le texte.
 
 Sortie :
-- "justification" = 1 phrase courte pour un niveau > 0, "" pour un niveau 0.
+- "justification" = 1 phrase courte EN FRANÇAIS pour un niveau > 0, "" pour un niveau 0.
 - Réponds uniquement en JSON, sans texte autour, dans ce format :
 {{
   "beneficiaire": "client | banque | neutre",
@@ -287,6 +291,16 @@ def normaliser_pour_recherche(s):
     return " ".join(s.split()).lower()
 
 
+def extraire_json_propre(contenu):
+    """Nettoie d'éventuelles balises markdown avant parsing JSON."""
+    if not contenu:
+        raise ValueError("Réponse vide du modèle.")
+    txt = contenu.strip()
+    if txt.startswith("```"):
+        txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.DOTALL).strip()
+    return json.loads(txt)
+
+
 def valider(rep, texte_complet):
     evals = {e["categorie"]: e for e in rep.get("evaluations", []) if e.get("categorie") in CATEGORIES}
     if len(evals) != len(CATEGORIES):
@@ -318,7 +332,7 @@ def valider(rep, texte_complet):
 META = {}
 
 
-def evaluer_clause(clause, systeme, clients_fallback=None, max_essais=6):
+def evaluer_clause(clause, systeme, clients_fallback=None, max_essais=8):
     os.makedirs(CACHE_DIR, exist_ok=True)
     texte_complet = texte_complet_clause(clause)
     chemin = chemin_cache(texte_complet, systeme)
@@ -343,7 +357,7 @@ def evaluer_clause(clause, systeme, clients_fallback=None, max_essais=6):
                     {"role": "user", "content": construire_prompt_utilisateur(clause)},
                 ],
             )
-            brut = json.loads(r.choices[0].message.content)
+            brut = extraire_json_propre(r.choices[0].message.content)
             res = valider(brut, texte_complet)
             meta = {
                 "beneficiaire": brut.get("beneficiaire", "?"),
@@ -351,17 +365,20 @@ def evaluer_clause(clause, systeme, clients_fallback=None, max_essais=6):
             }
             with CACHE_LOCK:
                 META[clause["id"]] = meta
-                with open(chemin, "w", encoding="utf-8") as f:
+                tmp_cache = chemin + f".{threading.get_ident()}.tmp"
+                with open(tmp_cache, "w", encoding="utf-8") as f:
                     json.dump({"evaluations": res, "meta": meta}, f, ensure_ascii=False)
+                os.replace(tmp_cache, chemin)
             return res
         except Exception as e:
             derniere_erreur = e
             basculer_client_thread()
-            attente = min(30, 2 ** essai * 1.5)
+            est_rate_limit = "429" in str(e) or "rate_limit" in str(e).lower()
+            attente = 0.5 if (est_rate_limit and essai == 0) else min(30.0, (2 ** essai) * 1.2)
             with PRINT_LOCK:
                 print(f"    [!] Erreur/limite API sur clause {clause['id']} (essai {essai + 1}/{max_essais}), pause {attente:.1f}s : {e}")
             time.sleep(attente)
-    raise RuntimeError(f"Échec clause {clause['id']} : {derniere_erreur}")
+    raise RuntimeError(f"Échec définitif clause {clause['id']} après {max_essais} essais : {derniere_erreur}")
 
 
 # --------------------------------------------------------------------------------------
@@ -369,7 +386,7 @@ def evaluer_clause(clause, systeme, clients_fallback=None, max_essais=6):
 # --------------------------------------------------------------------------------------
 POIDS_TOTAL = sum(c["poids"] for c in CATEGORIES.values())
 SEUIL_TOXIQUE = 45
-DENSITE_MAX = 0.45  # 45% de clauses problématiques pour saturer la densité (évite la saturation systématique)
+DENSITE_MAX = 0.45  # 45% de clauses problématiques pour saturer la densité
 CATS_GRAVES = {"discrimination", "personnes_vulnerables"}
 
 
@@ -479,112 +496,130 @@ def evaluer_performance_llm(golden_clauses, systeme, clients_pool):
 
 
 def sauvegarder_json(resultats_globaux):
-    """Écrit l'état courant des résultats dans FICHIER_SORTIE."""
-    with open(FICHIER_SORTIE, "w", encoding="utf-8") as f:
+    """Écrit de manière atomique l'état courant des résultats dans FICHIER_SORTIE."""
+    tmp_fichier = FICHIER_SORTIE + ".tmp"
+    with open(tmp_fichier, "w", encoding="utf-8") as f:
         json.dump({
             "modele": MODELE,
             "prompt_version": PROMPT_VERSION,
             "nb_documents_traites": len(resultats_globaux),
             "documents": resultats_globaux,
         }, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_fichier, FICHIER_SORTIE)
 
 
 # --------------------------------------------------------------------------------------
-# 6. Exécution principale (4 threads / 4 clés API Groq)
+# 6. Exécution principale (chargement Oracle upfront + pool multi-clés Groq)
 # --------------------------------------------------------------------------------------
 def main():
+    t_debut = time.time()
     load_dotenv()
     clients_pool = charger_clients_groq()
+    nb_workers = min(MAX_WORKERS, len(clients_pool))
+
     conn = connecter_oracle()
-
     try:
-        systeme_fixe = construire_prompt_systeme()
-
         documents = recuperer_documents(conn)
-        nb_clauses_totales_bdd = compter_clauses_totales(conn)
-        clauses_traitees_global = 0
-
-        print(f"Documents à traiter : {len(documents)} | Clauses totales estimées en BDD : {nb_clauses_totales_bdd}")
-
-        resultats_globaux = []
-        compteur_thread = itertools.count()
-
-        with ThreadPoolExecutor(
-            max_workers=MAX_WORKERS,
-            initializer=initialiser_worker,
-            initargs=(clients_pool, compteur_thread),
-        ) as executor:
-            for idx_doc, doc in enumerate(documents, 1):
-                clauses = recuperer_clauses_doc(conn, doc["id_doc"], doc["type_contrat"])
-                clauses_a_evaluer = [
-                    cl for cl in clauses
-                    if cl["id"] not in IDS_EXEMPLES_PROMPT and len((cl["texte"] or "").strip()) >= 40
-                ]
-                nb_clauses_doc = len(clauses_a_evaluer)
-                print(f"\n--- [Doc {idx_doc}/{len(documents)}] ID={doc['id_doc']} | {doc['titre']} ({nb_clauses_doc} clauses) ---")
-
-                deja_en_cache = {
-                    cl["id"]: os.path.exists(chemin_cache(texte_complet_clause(cl), systeme_fixe))
-                    for cl in clauses_a_evaluer
-                }
-
-                futures = {
-                    executor.submit(evaluer_clause, cl, systeme_fixe): cl
-                    for cl in clauses_a_evaluer
-                }
-
-                resultats_par_id = {}
-                for idx_cl, future in enumerate(as_completed(futures), 1):
-                    cl = futures[future]
-                    evals = future.result()
-                    resultats_par_id[cl["id"]] = evals
-                    clauses_traitees_global += 1
-                    source = "CACHE" if deja_en_cache[cl["id"]] else "API"
-
-                    with PRINT_LOCK:
-                        print(
-                            f"  Clause {idx_cl}/{nb_clauses_doc} "
-                            f"(Total : {clauses_traitees_global}/{nb_clauses_totales_bdd}) "
-                            f"[{source}] ID={cl['id']}"
-                        )
-
-                evals_par_clause = {}
-                clauses_sortie = []
-                for cl in clauses_a_evaluer:
-                    evals = resultats_par_id[cl["id"]]
-                    evals_par_clause[cl["id"]] = evals
-                    clauses_sortie.append({
-                        "id_clause": cl["id"],
-                        "article": cl["article"],
-                        "titre": cl["titre"],
-                        "score_global_clause": round(score_clause(evals), 3),
-                        "meta": META.get(cl["id"], {}),
-                        "evaluations": evals,
-                    })
-
-                doc_score = score_document(evals_par_clause, nb_clauses_doc)
-                print(
-                    f"=> [Doc {doc['id_doc']}] {doc['titre']} ({doc['organisation']}) "
-                    f"-> Score: {doc_score['score']}/100 | Toxique: {doc_score['toxique']}"
-                )
-
-                resultats_globaux.append({
-                    "document": doc,
-                    "score_document": doc_score,
-                    "clauses": clauses_sortie,
-                })
-
-                sauvegarder_json(resultats_globaux)
-                print(f"   [Sauvegarde OK -> {FICHIER_SORTIE} ({len(resultats_globaux)}/{len(documents)} docs)]")
-
-        print(f"\nExport final terminé : {FICHIER_SORTIE}")
-
-        # Évaluation R&D optionnelle sur la table annotation :
-        # golden_clauses = recuperer_golden_dataset(conn)
-        # evaluer_performance_llm(golden_clauses, systeme_fixe, clients_pool)
-
+        corpus_a_traiter = []
+        for doc in documents:
+            clauses = recuperer_clauses_doc(conn, doc["id_doc"], doc["type_contrat"])
+            clauses_valides = [cl for cl in clauses if est_clause_valide(cl)]
+            if clauses_valides:
+                corpus_a_traiter.append((doc, clauses_valides))
     finally:
         conn.close()
+
+    nb_docs_total = len(corpus_a_traiter)
+    nb_clauses_totales = sum(len(cls) for _, cls in corpus_a_traiter)
+    print(
+        f"Documents à traiter : {nb_docs_total} | "
+        f"Clauses valides totales : {nb_clauses_totales} | "
+        f"Workers actifs : {nb_workers}"
+    )
+
+    systeme_fixe = construire_prompt_systeme()
+    clauses_traitees_global = 0
+    nb_extraits_total = 0
+    nb_extraits_verifies = 0
+    resultats_globaux = []
+    compteur_thread = itertools.count()
+
+    with ThreadPoolExecutor(
+        max_workers=nb_workers,
+        initializer=initialiser_worker,
+        initargs=(clients_pool, compteur_thread),
+    ) as executor:
+        for idx_doc, (doc, clauses_a_evaluer) in enumerate(corpus_a_traiter, 1):
+            nb_clauses_doc = len(clauses_a_evaluer)
+            print(f"\n--- [Doc {idx_doc}/{nb_docs_total}] ID={doc['id_doc']} | {doc['titre']} ({nb_clauses_doc} clauses) ---")
+
+            deja_en_cache = {
+                cl["id"]: os.path.exists(chemin_cache(texte_complet_clause(cl), systeme_fixe))
+                for cl in clauses_a_evaluer
+            }
+
+            futures = {
+                executor.submit(evaluer_clause, cl, systeme_fixe): cl
+                for cl in clauses_a_evaluer
+            }
+
+            resultats_par_id = {}
+            for idx_cl, future in enumerate(as_completed(futures), 1):
+                cl = futures[future]
+                evals = future.result()
+                resultats_par_id[cl["id"]] = evals
+                clauses_traitees_global += 1
+                source = "CACHE" if deja_en_cache[cl["id"]] else "API"
+
+                with PRINT_LOCK:
+                    print(
+                        f"  Clause {idx_cl}/{nb_clauses_doc} "
+                        f"(Total : {clauses_traitees_global}/{nb_clauses_totales}) "
+                        f"[{source}] ID={cl['id']}"
+                    )
+
+            evals_par_clause = {}
+            clauses_sortie = []
+            for cl in clauses_a_evaluer:
+                evals = resultats_par_id[cl["id"]]
+                evals_par_clause[cl["id"]] = evals
+                for e in evals:
+                    if e["niveau"] > 0:
+                        nb_extraits_total += 1
+                        if e["extrait_verifie"]:
+                            nb_extraits_verifies += 1
+                clauses_sortie.append({
+                    "id_clause": cl["id"],
+                    "article": cl["article"],
+                    "titre": cl["titre"],
+                    "score_global_clause": round(score_clause(evals), 3),
+                    "meta": META.get(cl["id"], {}),
+                    "evaluations": evals,
+                })
+
+            doc_score = score_document(evals_par_clause, nb_clauses_doc)
+            print(
+                f"=> [Doc {doc['id_doc']}] {doc['titre']} ({doc['organisation']}) "
+                f"-> Score: {doc_score['score']}/100 | Toxique: {doc_score['toxique']}"
+            )
+
+            resultats_globaux.append({
+                "document": doc,
+                "score_document": doc_score,
+                "clauses": clauses_sortie,
+            })
+
+            sauvegarder_json(resultats_globaux)
+            print(f"   [Sauvegarde OK -> {FICHIER_SORTIE} ({len(resultats_globaux)}/{nb_docs_total} docs)]")
+
+    duree = time.time() - t_debut
+    nb_toxiques = sum(1 for r in resultats_globaux if r["score_document"]["toxique"])
+    taux_verif = (100 * nb_extraits_verifies / nb_extraits_total) if nb_extraits_total else 100.0
+    print("\n======================================================")
+    print(f"Export final terminé : {FICHIER_SORTIE} en {duree:.1f}s")
+    print(f"Documents traités : {len(resultats_globaux)} | Toxiques : {nb_toxiques}")
+    print(f"Extraits vérifiés : {nb_extraits_verifies}/{nb_extraits_total} ({taux_verif:.1f}%)")
+    print("======================================================")
 
 
 if __name__ == "__main__":
