@@ -9,7 +9,7 @@ def formater_valeur_sql(valeur):
     return f"'{texte_echappe}'"
 
 
-conn = oracledb.connect(user="etics", password="etics", dsn="localhost/FREEPDB1")
+conn = oracledb.connect(user="test", password="MDP123456", dsn="localhost/XEPDB1")
 cursor = conn.cursor()
 
 df = pd.read_csv("annotations_A_golden.csv", sep = ";", encoding="utf-8")
@@ -48,3 +48,6 @@ for i,requete_sql in enumerate(liste_requete_sql):
     if i % 400 == 0:
         conn.commit()
         print(f"{i} annotations insérées...")
+conn.commit()
+cursor.close()
+conn.close()
