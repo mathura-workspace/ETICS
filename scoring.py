@@ -27,6 +27,7 @@ IDS_EXEMPLES_PROMPT = {1670, 6999, 3030}
 PROMPT_VERSION = "v5"
 MODELE = "openai/gpt-oss-120b"
 CACHE_DIR = ".cache_scoring"
+CACHE_ONLY = False
 
 oracledb.defaults.fetch_lobs = False
 PRINT_LOCK = threading.Lock()
@@ -48,6 +49,9 @@ CATEGORIES = {
 # --------------------------------------------------------------------------------------
 def charger_clients_groq():
     """Charge GROQ_API_KEY_1..4 (ou GROQ_API_KEY en fallback) et crée les clients Groq."""
+    if CACHE_ONLY:
+        print("Mode CACHE_ONLY actif : aucun appel API Groq ne sera effectué.")
+        return [None]
     cles = [v.strip() for k, v in sorted(os.environ.items()) if k.startswith("GROQ_API_KEY_") and v.strip()]
     if not cles and os.getenv("GROQ_API_KEY"):
         cles = [os.getenv("GROQ_API_KEY").strip()]
@@ -117,20 +121,80 @@ def recuperer_clauses_doc(conn, id_doc, type_contrat):
             for r in cur
         ]
 
+ENTETES_REPETES = {
+    "CONVENTION DE COMPTE PARTICULIERS CONDITIONS GÉNÉRALES",
+    "CONDITIONS GÉNÉRALES",
+    "SOMMAIRE",
+    "TABLE DES MATIÈRES",
+}
+
+TITRES_INVALIDES = {
+    "ci-après", "ci-apres", "et", "ou", "le", "la", "les",
+    "de", "des", "du", "au", "aux", "en", "par", "pour", "sur", "dans",
+}
+
+RE_BANDEAU_PAGE = re.compile(
+    r"Réf\.\s*:.*?(?:\d+\s*/\s*\d+|en vigueur au \d{2}/\d{2}/\d{4})",
+    flags=re.DOTALL,
+)
+
+def texte_utile_sans_bandeau(clause):
+    """Retire les bandeaux de pagination uniquement pour mesurer le vrai contenu textuel."""
+    complet = texte_complet_clause(clause)
+    sans_bandeau = RE_BANDEAU_PAGE.sub(" ", complet)
+    return re.sub(r"\s+", " ", sans_bandeau).strip()
+
+
+def est_bruit_extraction(clause):
+    """Détecte uniquement les vrais artefacts (en-têtes seuls, sommaires, fragments vides)."""
+    titre = (clause.get("titre") or "").strip()
+    texte = (clause.get("texte") or "").strip()
+    titre_norm = re.sub(r"\s+", " ", titre).strip(" :.-").upper()
+    texte_norm = re.sub(r"\s+", " ", texte).strip()
+    utile = texte_utile_sans_bandeau(clause)
+
+    # 1. En-têtes répétés ou pagination isolée (uniquement s'il n'y a pas de vrai texte derrière)
+    if titre_norm in ENTETES_REPETES and len(texte_norm) < 40:
+        return True
+    if re.match(r"^/\s*\d+$", titre) and len(utile) < 40:
+        return True
+
+    # 2. Titres orphelins / mots-outils isolés sans corps de texte valide
+    if titre and len(texte_norm) < 40:
+        titre_clean = titre.lower().strip(" :.")
+        if titre_clean in TITRES_INVALIDES:
+            return True
+        if titre[0].islower() and len(titre.split()) <= 2:
+            return True
+
+    # 3. Entrées de sommaire (points de suite ou lignes terminées par un numéro de page)
+    if re.search(r"\.{4,}|(\.\s){4,}", texte_norm):
+        return True
+    lignes = [l.strip() for l in texte.splitlines() if l.strip()]
+    if len(lignes) >= 3:
+        lignes_avec_num_page = sum(1 for l in lignes if re.search(r"\b\d{1,3}$", l))
+        if lignes_avec_num_page / len(lignes) >= 0.7:
+            return True
+
+    return False
+
 
 def est_clause_valide(clause):
-    """Filtre les exemples du prompt et les artefacts PDF (numéros de page, séparateurs)."""
+    """Filtre les exemples du prompt et les artefacts PDF en évaluant TITRE + TEXTE."""
     if clause["id"] in IDS_EXEMPLES_PROMPT:
         return False
-    texte = (clause.get("texte") or "").strip()
-    return len(texte) >= 40 and sum(c.isalpha() for c in texte) >= 25
-
+    if est_bruit_extraction(clause):
+        return False
+    utile = texte_utile_sans_bandeau(clause)
+    if len(utile) < 40 or sum(c.isalpha() for c in utile) < 25:
+        return False
+    return True
 
 def recuperer_golden_dataset(conn):
     """Récupère les clauses annotées par des humains depuis Oracle (hors exemples du prompt)."""
     sql = """
         WITH agg AS (
-            SELECT a.id_clause, ct.libelle, ROUND(MEDIAN(a.niveau)) AS niveau_humain
+            SELECT a.id_clause, ct.libelle, FLOOR(MEDIAN(a.niveau))AS niveau_humain
             FROM annotation a
             JOIN categorie_toxicite ct ON a.id_cat = ct.id_cat
             GROUP BY a.id_clause, ct.libelle
@@ -343,7 +407,8 @@ def evaluer_clause(clause, systeme, clients_fallback=None, max_essais=8):
                 cache = json.load(f)
             META[clause["id"]] = cache["meta"]
         return cache["evaluations"]
-
+    if CACHE_ONLY:
+        raise RuntimeError(f"Cache manquant pour la clause {clause['id']} (appel API bloqué par CACHE_ONLY=True).")
     derniere_erreur = None
     for essai in range(max_essais):
         client = obtenir_client_thread(clients_fallback)
@@ -388,7 +453,7 @@ POIDS_TOTAL = sum(c["poids"] for c in CATEGORIES.values())
 SEUIL_TOXIQUE = 45
 DENSITE_MAX = 0.45  # 45% de clauses problématiques pour saturer la densité
 CATS_GRAVES = {"discrimination", "personnes_vulnerables"}
-
+METHODE_SCORING = f"0.4 * densite(sat.{int(DENSITE_MAX * 100)}%) + 0.4 * gravite_top10% + 0.2 * moyenne (seuil={SEUIL_TOXIQUE}, veto=niv3)"
 
 def score_clause(evals):
     """Moyenne pondérée normalisée entre 0 et 1."""
@@ -397,7 +462,7 @@ def score_clause(evals):
 
 def score_document(evals_par_clause, nb_clauses_total):
     if nb_clauses_total == 0:
-        return {"score": 0.0, "toxique": False, "detail": {}}
+        return {"score": 0.0, "toxique": False, "methode": METHODE_SCORING, "detail": {}}
 
     niveaux_max = {cid: max(e["niveau"] for e in ev) for cid, ev in evals_par_clause.items()}
     scores_pond = {cid: score_clause(ev) for cid, ev in evals_par_clause.items()}
@@ -428,6 +493,7 @@ def score_document(evals_par_clause, nb_clauses_total):
     return {
         "score": score,
         "toxique": score >= SEUIL_TOXIQUE or bool(veto),
+        "methode": METHODE_SCORING,
         "detail": {
             "nb_clauses_total": nb_clauses_total,
             "nb_problematiques": len(problematiques),
@@ -519,13 +585,24 @@ def main():
 
     conn = connecter_oracle()
     try:
+        golden_clauses = recuperer_golden_dataset(conn)
         documents = recuperer_documents(conn)
         corpus_a_traiter = []
+        total_ignores = 0
         for doc in documents:
             clauses = recuperer_clauses_doc(conn, doc["id_doc"], doc["type_contrat"])
-            clauses_valides = [cl for cl in clauses if est_clause_valide(cl)]
+            clauses_valides = []
+            ids_ignores = []
+
+            for cl in clauses:
+                if est_clause_valide(cl):
+                    clauses_valides.append(cl)
+                else:
+                    ids_ignores.append(cl["id"])
+                    total_ignores += 1
             if clauses_valides:
                 corpus_a_traiter.append((doc, clauses_valides))
+        print(f"[Nombre de clause ignorés  : {total_ignores} blocs ignorés")
     finally:
         conn.close()
 
@@ -569,14 +646,14 @@ def main():
                 evals = future.result()
                 resultats_par_id[cl["id"]] = evals
                 clauses_traitees_global += 1
-                source = "CACHE" if deja_en_cache[cl["id"]] else "API"
+                # source = "CACHE" if deja_en_cache[cl["id"]] else "API"
 
-                with PRINT_LOCK:
-                    print(
-                        f"  Clause {idx_cl}/{nb_clauses_doc} "
-                        f"(Total : {clauses_traitees_global}/{nb_clauses_totales}) "
-                        f"[{source}] ID={cl['id']}"
-                    )
+                # with PRINT_LOCK:
+                #     print(
+                #         f"  Clause {idx_cl}/{nb_clauses_doc} "
+                #         f"(Total : {clauses_traitees_global}/{nb_clauses_totales}) "
+                #         f"[{source}] ID={cl['id']}"
+                #     )
 
             evals_par_clause = {}
             clauses_sortie = []
@@ -593,7 +670,6 @@ def main():
                     "article": cl["article"],
                     "titre": cl["titre"],
                     "score_global_clause": round(score_clause(evals), 3),
-                    "meta": META.get(cl["id"], {}),
                     "evaluations": evals,
                 })
 
@@ -612,13 +688,11 @@ def main():
             sauvegarder_json(resultats_globaux)
             print(f"   [Sauvegarde OK -> {FICHIER_SORTIE} ({len(resultats_globaux)}/{nb_docs_total} docs)]")
 
-    duree = time.time() - t_debut
     nb_toxiques = sum(1 for r in resultats_globaux if r["score_document"]["toxique"])
-    taux_verif = (100 * nb_extraits_verifies / nb_extraits_total) if nb_extraits_total else 100.0
+
     print("\n======================================================")
-    print(f"Export final terminé : {FICHIER_SORTIE} en {duree:.1f}s")
     print(f"Documents traités : {len(resultats_globaux)} | Toxiques : {nb_toxiques}")
-    print(f"Extraits vérifiés : {nb_extraits_verifies}/{nb_extraits_total} ({taux_verif:.1f}%)")
+    evaluer_performance_llm(golden_clauses, systeme_fixe, clients_pool)
     print("======================================================")
 
 
